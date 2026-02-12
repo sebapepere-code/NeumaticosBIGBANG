@@ -1,0 +1,88 @@
+Quiero que construyas la página de inicio para un negocio de neumáticos llamado Big Bang, especializado en neumáticos premium para motos de 300cc en adelante en Uruguay.
+1️⃣ PRIMERA SECCIÓN (HERO) — REPLICAR EXACTAMENTE
+Debes replicar con exactitud el diseño de la primera sección que adjunto como referencia visual.
+IMPORTANTE:
+No modificar estructura.
+No cambiar colores.
+No alterar tipografía ni jerarquía.
+Respetar composición diagonal, distribución de textos e imágenes.
+El espacio superior debe quedar libre para luego insertar una navbar.
+Colores principales:
+Blanco
+Rojo intenso
+Azul (como acento en palabras clave)
+Botón: “Ver catálogo”
+Animaciones para el hero (muy importante)
+Agregar animaciones modernas, fluidas y elegantes:
+La rueda debe aparecer con una animación suave tipo:
+Fade in + leve rotación (10° a 0°)
+Ligero desplazamiento horizontal desde la derecha
+Efecto ease-out profesional (no rebote exagerado)
+El texto principal debe aparecer con:
+Fade in escalonado por líneas
+Pequeño movimiento vertical (8–12px)
+El botón debe tener:
+Microinteracción hover elegante
+Cambio sutil de sombra y escala (1.03)
+La animación debe transmitir:
+Potencia
+Precisión
+Calidad premium
+Nada exagerado ni infantil.
+2️⃣ SEGUNDA SECCIÓN — CATÁLOGO PRINCIPAL (SECCIÓN CLAVE)
+Debe ser un catálogo completo con más de 30 productos simulados.
+Estructura:
+Buscador avanzado con filtrado en tiempo real por:
+Marca (Mitas, Dunlop, etc.)
+Medida
+Tipo de uso (Ciudad, Ruta, Mixto)
+Cilindrada (300cc+, 500cc+, 600cc+, etc.)
+Cards de producto limpias y modernas:
+Imagen grande
+Nombre del modelo
+Breve descripción
+Etiqueta tipo: “Ideal para ruta”, “Alto rendimiento”, etc.
+Botón: “Consultar”
+El catálogo debe verse:
+Ordenado
+Profesional
+Técnico
+Sin sobrecarga visual
+Debe transmitir especialización, no tienda genérica.
+Agregar también una pequeña sección arriba del catálogo que diga algo como:
+“Elegí el neumático ideal según tu moto y estilo de conducción”
+3️⃣ TERCERA SECCIÓN — CATEGORÍAS COMPLEMENTARIAS
+Última sección del inicio.
+Mostrar 4 categorías con diseño visual atractivo en grid:
+Neumáticos
+Baterías
+Lubricantes
+Llantas
+Cada categoría debe tener:
+Imagen representativa
+Nombre grande
+Hover con efecto moderno
+Microanimación sutil
+Diseño minimalista y limpio.
+ESTILO GENERAL DEL SITIO
+El diseño debe ser:
+Moderno
+Premium
+Limpio
+Técnico
+Enfocado en producto
+Visualmente potente
+Sin exceso de texto
+Inspiración:
+Sitios automotrices de alto nivel
+Marcas técnicas deportivas
+Sensación de calidad y precisión
+No usar estilos genéricos de e-commerce básico.
+EXPERIENCIA DE USUARIO
+Navegación clara
+Jerarquía bien marcada
+Responsive perfecto
+Animaciones suaves y profesionales
+Carga optimizada
+El sitio debe transmitir:
+Especialización + calidad internacional + asesoramiento experto + rapidez en entrega.
