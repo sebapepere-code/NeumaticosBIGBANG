@@ -62,19 +62,14 @@ export function Categories() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[300px]">
           {CATEGORIES.map((cat, index) => {
             const isTires = cat.slug === 'neumaticos';
-            // Neumáticos links to catalog section, others to individual pages
-            const Wrapper = isTires ? 'div' : Link;
-            const props = isTires ? { onClick: scrollToCatalog } : { href: `/${cat.slug}` };
 
-            return (
+            const CardContent = (
               <motion.div
-                key={cat.id}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                {...props}
-                className={`relative group overflow-hidden rounded-2xl p-8 flex flex-col justify-between cursor-pointer ${cat.bg} ${cat.colSpan}`}
+                className={`relative group overflow-hidden rounded-2xl p-8 flex flex-col justify-between cursor-pointer ${cat.bg} ${cat.colSpan} h-full`}
               >
                 <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-white/10 to-transparent rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl" />
 
@@ -99,6 +94,20 @@ export function Categories() {
                   <ArrowUpRight className="w-5 h-5" />
                 </div>
               </motion.div>
+            );
+
+            if (isTires) {
+              return (
+                <div key={cat.id} onClick={scrollToCatalog} className="block w-full h-full">
+                  {CardContent}
+                </div>
+              );
+            }
+
+            return (
+              <Link key={cat.id} href={`/${cat.slug}`} className="block w-full h-full">
+                {CardContent}
+              </Link>
             );
           })}
         </div>

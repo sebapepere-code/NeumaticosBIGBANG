@@ -96,17 +96,7 @@ export default function About() {
             />
 
             <div className="relative w-full h-full flex items-center justify-center">
-               {/* Layer 1: Store Base (Always present initially) */}
-               <motion.img 
-                 src="/assets/store-base.png" 
-                 alt="Big Bang Storefront" 
-                 initial={{ opacity: 0, y: 20 }}
-                 animate={{ opacity: 1, y: 0 }}
-                 transition={{ duration: 0.8 }}
-                 className="absolute w-full h-full object-contain z-10"
-               />
-
-               {/* Layer 2: Full Composite (Fades in to reveal bikes/wheels) */}
+               {/* Layer 1: Store Full Composite (Fades in to reveal bikes/wheels) - NO BASE IMAGE */}
                <motion.img 
                  src="/assets/store-full-v2.png" 
                  alt="Big Bang Storefront Complete" 
@@ -123,7 +113,10 @@ export default function About() {
       </section>
 
       {/* 2) Our History (Inverted Layout) */}
-      <section className="py-24 bg-white/50 backdrop-blur-sm">
+      <section className="py-24 bg-white/50 backdrop-blur-sm relative">
+        {/* Decorative Blob for History Section */}
+        <div className="absolute top-1/4 right-0 w-[400px] h-[400px] bg-blue-100/30 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 pointer-events-none -z-10" />
+
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
           
           {/* Left: Content */}
@@ -167,7 +160,10 @@ export default function About() {
       </section>
 
       {/* 3) Differentials */}
-      <section className="py-24">
+      <section className="py-24 relative">
+        {/* Decorative Blob for Differentials Section */}
+        <div className="absolute bottom-0 left-10 w-[300px] h-[300px] bg-red-50/40 rounded-full blur-[80px] pointer-events-none -z-10" />
+
         <div className="container mx-auto px-4">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -202,7 +198,10 @@ export default function About() {
       </section>
 
       {/* 4) FAQ Section */}
-      <section className="py-24 bg-gray-50/50">
+      <section className="py-24 bg-gray-50/50 relative">
+        {/* Decorative Blob for FAQ Section */}
+        <div className="absolute top-0 left-1/2 w-[500px] h-[500px] bg-blue-50/40 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 pointer-events-none -z-10" />
+        
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center mb-16 space-y-2">
             <h2 className="text-primary font-bold tracking-widest uppercase text-sm">Dudas Frecuentes</h2>

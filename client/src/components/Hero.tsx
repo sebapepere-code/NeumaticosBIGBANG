@@ -31,11 +31,9 @@ export function Hero() {
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-                className="text-4xl md:text-6xl lg:text-7xl font-display font-black italic leading-[1.1] md:leading-[0.9] text-gray-900"
+                className="text-4xl md:text-5xl lg:text-6xl font-display font-black italic leading-[1.1] md:leading-[0.9] text-gray-900"
               >
-                NEUMÁTICOS DE <br />
-                CALIDAD <span className="text-primary">MUNDIAL</span> <br />
-                CON ENTREGA RÁPIDA
+                NEUMÁTICOS DE CALIDAD MUNDIAL CON ENTREGA RÁPIDA EN <span className="text-accent">URUGUAY</span>
               </motion.h1>
             </div>
             
