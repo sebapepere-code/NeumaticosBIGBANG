@@ -62,8 +62,9 @@ export function Categories() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[300px]">
           {CATEGORIES.map((cat, index) => {
             const isTires = cat.slug === 'neumaticos';
+            // Neumáticos links to catalog section, others to individual pages
             const Wrapper = isTires ? 'div' : Link;
-            const props = isTires ? { onClick: scrollToCatalog } : { href: `/categoria/${cat.slug}` };
+            const props = isTires ? { onClick: scrollToCatalog } : { href: `/${cat.slug}` };
 
             return (
               <motion.div

@@ -56,6 +56,8 @@ export default function About() {
       <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/40 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
         <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-red-50/40 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/3" />
+        <div className="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-blue-50/30 rounded-full blur-[80px]" />
+        <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] bg-red-50/30 rounded-full blur-[90px]" />
       </div>
 
       {/* 1) Intro + Animation Section */}
@@ -106,11 +108,11 @@ export default function About() {
 
                {/* Layer 2: Full Composite (Fades in to reveal bikes/wheels) */}
                <motion.img 
-                 src="/assets/store-full.png" 
+                 src="/assets/store-full-v2.png" 
                  alt="Big Bang Storefront Complete" 
-                 initial={{ opacity: 0 }}
-                 animate={{ opacity: 1 }}
-                 transition={{ duration: 1.5, delay: 0.8, ease: "easeInOut" }}
+                 initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
+                 animate={{ opacity: 1, clipPath: "inset(0 0 0 0)" }}
+                 transition={{ duration: 2, delay: 0.5, ease: "easeInOut" }}
                  className="absolute w-full h-full object-contain z-20"
                />
                
@@ -123,10 +125,6 @@ export default function About() {
       {/* 2) Our History (Inverted Layout) */}
       <section className="py-24 bg-white/50 backdrop-blur-sm">
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
-          
-          {/* Right Column (Visual) - Swapped to Left in Mobile, but Right in Desktop per request "Inverted" usually means visual on left? 
-              Prompt says: "Left: text... Right: image". Standard alternating. 
-          */}
           
           {/* Left: Content */}
           <motion.div 
@@ -153,16 +151,16 @@ export default function About() {
             viewport={{ once: true }}
             className="order-2 relative"
           >
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-100 group">
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-100 group h-[400px]">
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10" />
               <img 
                 src="/assets/store-interior.jpg" 
                 alt="Big Bang Interior" 
-                className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
               />
             </div>
             {/* Decorative offset border */}
-            <div className="absolute -bottom-4 -right-4 w-full h-full border-2 border-gray-200 rounded-2xl -z-10" />
+            <div className="absolute -bottom-4 -right-4 w-full h-full border-2 border-gray-200 rounded-2xl -z-10 h-[400px]" />
           </motion.div>
 
         </div>

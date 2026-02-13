@@ -13,7 +13,16 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/sobre-nosotros" component={About} />
-      <Route path="/categoria/:slug" component={CategoryPage} />
+      {/* Route for individual categories */}
+      <Route path="/baterias">
+        <CategoryPage params={{ slug: 'baterias' }} />
+      </Route>
+      <Route path="/lubricantes">
+        <CategoryPage params={{ slug: 'lubricantes' }} />
+      </Route>
+      <Route path="/llantas">
+        <CategoryPage params={{ slug: 'llantas' }} />
+      </Route>
       <Route component={NotFound} />
     </Switch>
   );

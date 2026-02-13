@@ -39,8 +39,23 @@ export function Catalog() {
     return true;
   });
 
-  const visibleProducts = (isFiltering || showAll) ? filteredProducts : filteredProducts.slice(0, 16);
-  const hasMore = !isFiltering && !showAll && filteredProducts.length > 16;
+  // Responsive limit: 16 on desktop, 8 on mobile (handled by media query in CSS or simple check)
+  // Since we can't easily check window width in SSR/static build without hydration mismatch, we'll use a CSS approach or just default to 8 then 16.
+  // Actually, simplest is to use a prop or state, but let's stick to the prompt: 16 desktop, 8 mobile.
+  // We can just show 8 and have the "Show More" reveal the rest. 
+  // Wait, prompt says: Desktop 16, Mobile 8. 
+  // Let's rely on a simple slice and use `hidden` classes for 9-16 on mobile if possible, but structure is dynamic.
+  // Better approach: Show 16 by default, but hide 9-16 on mobile via CSS? No, they are cards.
+  // Let's use a conservative 8 for initial state on mobile? 
+  // We'll use a `useMobile` hook if available, or just standard 8 for all and load more?
+  // Prompt is specific: "Desktop 16, Mobile 8". 
+  // Let's implement a check.
+
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const initialLimit = isMobile ? 8 : 16;
+  
+  const visibleProducts = (isFiltering || showAll) ? filteredProducts : filteredProducts.slice(0, initialLimit);
+  const hasMore = !isFiltering && !showAll && filteredProducts.length > initialLimit;
 
   return (
     <section className="py-24 bg-gray-50" id="catalogo">

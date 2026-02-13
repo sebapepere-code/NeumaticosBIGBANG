@@ -1,0 +1,57 @@
+Usá este prompt (corto pero más “mandón” y específico) para que la IA no improvise:
+
+Aplicar estas correcciones y mejoras (mantener estilo premium blanco/rojo/azul):
+
+A) Fondo y estilo visual (en TODAS las secciones principales)
+
+Agregar degradados desenfocados en las esquinas/puntas como en la imagen de referencia (blobs suaves con blur, baja opacidad), combinando rojo y azul sobre fondo claro.
+
+Debe sentirse “UI moderna”, no vacío: 2–4 manchas suaves máximo, sin robar protagonismo.
+
+B) Navbar en móvil (urgente)
+
+Arreglar el menú hamburguesa en celular: debe desplegar correctamente y permitir navegar a todas las secciones/páginas.
+
+C) Catálogo neumáticos: “Mostrar más” responsive
+
+Desktop/tablet: mostrar 16 neumáticos al inicio + fade/desenfoque inferior + botón “Mostrar más” para desplegar todos.
+
+Móvil: mostrar 8 neumáticos al inicio + mismo fade + mismo botón.
+
+Si el usuario usa filtros, deben mostrarse todos los resultados coincidentes (sin limitarse a 16/8).
+
+D) Categorías populares: páginas separadas (NO en la misma página)
+
+En “Categorías populares” (llantas, baterías, lubricantes):
+
+Al tocar la tarjeta completa o la flecha, redirigir a su página individual:
+
+/baterias
+
+/lubricantes
+
+/llantas
+
+Cada página debe tener:
+
+Hero de introducción: título grande (ej “Baterías”), mini descripción (1–2 líneas) y imagen del producto a la derecha (PNG limpio, sin fondo).
+
+Debajo: catálogo visual similar al de neumáticos (cards + CTA), sin filtrador.
+
+Neumáticos NO crea página nueva: redirige al catálogo principal.
+
+E) “Sobre el negocio”: corregir imagen + animación potente
+
+En la intro de “Sobre el negocio”, a la derecha usar la composición del negocio con motos + ruedas (como tu imagen final), pero con animación impactante y prolija:
+
+Entrada por capas (stagger): degradado azul → motos → ruedas.
+
+Easing suave (ease-in-out), micro motion blur sutil en ruedas, nada brusco.
+
+Importante: NO alternar imagen 1 vs imagen 2 como slideshow. Debe sentirse como “se construye” la escena.
+
+La sección 2 “Historia”: la imagen de la derecha debe verse recortada arriba y abajo (crop vertical) para que no ocupe tanto alto y mantenga buena proporción.
+
+F) Texto: sin “equipo”
+
+Eliminar cualquier referencia a “equipo/team”. Hablar del negocio y de Marcelo (una persona).

@@ -1,15 +1,18 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Menu, Search, ShoppingCart, User } from "lucide-react";
+import { ArrowRight, Menu, Search, ShoppingCart, User, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocation, Link } from "wouter";
+import { useState } from "react";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 
 export function Navbar() {
   const [location, setLocation] = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
   
   const scrollTo = (id: string) => {
+    setIsOpen(false);
     if (location !== "/") {
       setLocation("/");
-      // Give time for route change then scroll
       setTimeout(() => {
         const element = document.getElementById(id);
         if (element) element.scrollIntoView({ behavior: "smooth" });
@@ -19,6 +22,17 @@ export function Navbar() {
       if (element) element.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  const NavItems = () => (
+    <>
+      <button onClick={() => { setIsOpen(false); location === "/" ? window.scrollTo({top: 0, behavior: 'smooth'}) : setLocation("/"); }} className="hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide">Inicio</button>
+      <button onClick={() => scrollTo('catalogo')} className="hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide">Catálogo</button>
+      <button onClick={() => scrollTo('categorias')} className="hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide">Productos extra</button>
+      <Link href="/sobre-nosotros">
+        <button onClick={() => setIsOpen(false)} className={`hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide ${location === '/sobre-nosotros' ? 'text-primary font-bold' : ''}`}>Sobre el negocio</button>
+      </Link>
+    </>
+  );
 
   return (
     <motion.nav 
@@ -36,13 +50,9 @@ export function Navbar() {
           </Link>
         </div>
 
+        {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-8 font-medium text-sm uppercase tracking-wide">
-          <button onClick={() => location === "/" ? window.scrollTo({top: 0, behavior: 'smooth'}) : setLocation("/")} className="hover:text-primary transition-colors cursor-pointer">Inicio</button>
-          <button onClick={() => scrollTo('catalogo')} className="hover:text-primary transition-colors cursor-pointer">Catálogo</button>
-          <button onClick={() => scrollTo('categorias')} className="hover:text-primary transition-colors cursor-pointer">Productos extra</button>
-          <Link href="/sobre-nosotros">
-            <button className={`hover:text-primary transition-colors cursor-pointer ${location === '/sobre-nosotros' ? 'text-primary font-bold' : ''}`}>Sobre el negocio</button>
-          </Link>
+          <NavItems />
         </div>
 
         <div className="flex items-center gap-4">
@@ -53,9 +63,21 @@ export function Navbar() {
             <ShoppingCart className="w-5 h-5" />
             <span className="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
           </Button>
-          <Button variant="ghost" size="icon" className="md:hidden">
-            <Menu className="w-5 h-5" />
-          </Button>
+          
+          {/* Mobile Menu */}
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="md:hidden">
+                <Menu className="w-5 h-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+              <SheetTitle className="sr-only">Menú de navegación</SheetTitle>
+              <div className="flex flex-col gap-8 mt-8">
+                <NavItems />
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </motion.nav>
