@@ -8,9 +8,18 @@ export default function Home() {
     <div className="min-h-screen bg-background font-sans selection:bg-primary/20">
       <Navbar />
       <main>
-        <Hero />
-        <Catalog />
-        <Categories />
+        <div id="inicio">
+          <Hero />
+        </div>
+        <div id="catalogo">
+          <Catalog />
+        </div>
+        <div id="categorias">
+          <Categories />
+        </div>
+        
+        {/* Placeholder for About Us anchor if needed on home */}
+        <div id="sobre-nosotros" className="h-0" />
       </main>
       
       <footer className="bg-gray-900 text-white py-12 border-t border-gray-800">

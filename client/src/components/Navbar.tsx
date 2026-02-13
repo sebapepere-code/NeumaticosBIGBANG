@@ -3,6 +3,13 @@ import { ArrowRight, Menu, Search, ShoppingCart, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function Navbar() {
+  const scrollTo = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <motion.nav 
       initial={{ y: -100 }}
@@ -12,24 +19,21 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="text-2xl font-display font-black tracking-tighter italic text-black">
+          <div className="text-2xl font-display font-black tracking-tighter italic text-black cursor-pointer" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
             BIG <span className="text-primary">BANG</span>
           </div>
         </div>
 
         <div className="hidden md:flex items-center gap-8 font-medium text-sm uppercase tracking-wide">
-          <a href="#" className="hover:text-primary transition-colors">Inicio</a>
-          <a href="#" className="text-primary font-bold">Catálogo</a>
-          <a href="#" className="hover:text-primary transition-colors">Servicios</a>
-          <a href="#" className="hover:text-primary transition-colors">Contacto</a>
+          <button onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})} className="hover:text-primary transition-colors cursor-pointer">Inicio</button>
+          <button onClick={() => scrollTo('catalogo')} className="hover:text-primary transition-colors cursor-pointer">Catálogo</button>
+          <button onClick={() => scrollTo('categorias')} className="hover:text-primary transition-colors cursor-pointer">Productos extra</button>
+          <button onClick={() => scrollTo('sobre-nosotros')} className="hover:text-primary transition-colors cursor-pointer">Sobre el negocio</button>
         </div>
 
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" className="hover:text-primary">
             <Search className="w-5 h-5" />
-          </Button>
-          <Button variant="ghost" size="icon" className="hover:text-primary">
-            <User className="w-5 h-5" />
           </Button>
           <Button variant="ghost" size="icon" className="hover:text-primary relative">
             <ShoppingCart className="w-5 h-5" />

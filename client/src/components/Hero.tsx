@@ -3,6 +3,10 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 export function Hero() {
+  const scrollToCatalog = () => {
+    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-white pt-20">
       {/* Background Graphic Element - Diagonal */}
@@ -12,7 +16,7 @@ export function Hero() {
         
         {/* Left Content */}
         <div className="space-y-8">
-          <div className="space-y-2">
+          <div className="space-y-4">
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -27,10 +31,11 @@ export function Hero() {
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-                className="text-5xl md:text-7xl font-display font-black italic leading-[0.9] text-gray-900"
+                className="text-4xl md:text-6xl lg:text-7xl font-display font-black italic leading-[1.1] md:leading-[0.9] text-gray-900"
               >
-                DOMINA <br />
-                EL <span className="text-primary">ASFALTO</span>
+                NEUMÁTICOS DE <br />
+                CALIDAD <span className="text-primary">MUNDIAL</span> <br />
+                CON ENTREGA RÁPIDA
               </motion.h1>
             </div>
             
@@ -38,10 +43,10 @@ export function Hero() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="text-gray-500 text-lg md:text-xl max-w-md font-light leading-relaxed"
+              className="text-gray-500 text-lg md:text-xl max-w-xl font-light leading-relaxed"
             >
-              Especialistas en neumáticos <span className="text-accent font-semibold">Premium</span> para motos de alta cilindrada. 
-              El agarre que tu máquina de 300cc+ merece.
+              Especialistas en neumáticos para motos de <span className="text-accent font-semibold">300cc en adelante</span>. 
+              Te asesoramos según tu moto, tu uso y tu estilo de conducción. Trabajamos con marcas top como Mitas y Dunlop, con envíos rápidos a todo el país.
             </motion.p>
           </div>
 
@@ -52,7 +57,8 @@ export function Hero() {
           >
             <Button 
               size="lg" 
-              className="bg-primary hover:bg-primary/90 text-white rounded-none px-8 py-6 text-lg font-bold tracking-wider group transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105"
+              onClick={scrollToCatalog}
+              className="bg-primary hover:bg-primary/90 text-white rounded-full px-10 py-7 text-lg font-bold tracking-wider group transition-all duration-300 shadow-xl hover:shadow-primary/20 hover:scale-105 active:scale-95"
             >
               VER CATÁLOGO
               <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -86,12 +92,6 @@ export function Hero() {
             transition={{ duration: 1, delay: 0.6 }}
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] border border-primary rounded-full z-0"
           />
-          <motion.div 
-             initial={{ opacity: 0, scale: 0.5 }}
-             animate={{ opacity: 0.05, scale: 1 }}
-             transition={{ duration: 1, delay: 0.7 }}
-             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-accent rounded-full blur-3xl z-0"
-           />
         </div>
 
       </div>
