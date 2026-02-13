@@ -1,0 +1,61 @@
+remejora la sección “Sobre el negocio” manteniendo el estilo premium blanco/rojo/azul, pero NO la hagas igual al inicio: que se sienta distinta (más institucional, más confianza), con decoración sutil (formas/ondas/gradientes) y buena jerarquía.
+Estructura: 4 secciones dentro de “Sobre el negocio”
+1) Intro + animación con imágenes (layout 2 columnas)
+Izquierda:
+Título sugerido: “Calidad y asesoramiento real para tu moto”
+
+Mini intro (2–3 líneas): enfoque en neumáticos 300cc+, seguridad, asesoramiento según uso/estilo, envíos rápidos en Uruguay.
+
+Importante: no mencionar “equipo” ni frases tipo “nuestro team”. Hablar en singular/negocio (“Marcelo”, “el negocio”, “atención personalizada”).
+
+Derecha (animación con las 2 imágenes que adjunto):
+Usar la Imagen 1 (local solo) como base inicial.
+
+Luego, sin cambiar el local, hacer una animación donde aparecen por capas los elementos de la Imagen 2 (no cambiar de una imagen a otra de golpe):
+
+aparece el degradado azul detrás (suave, blur, expand radial)
+
+aparecen las 2 motos (fade + slide suave)
+
+aparecen las ruedas (stagger: una por una, con leve rotación)
+
+Efecto general: stagger + ease-in-out, sutil, profesional, sin exagerar.
+
+Resultado: se ve como una “composición” que se construye, no como 2 imágenes alternadas.
+
+Además, agrega decoración de fondo propia de esta sección (distinta al inicio):
+1–2 “blobs” o bandas diagonales sutiles azul y rojo con blur, baja opacidad, para dar profundidad sin competir con el contenido.
+
+
+2) Nuestra historia (texto + imagen interior)
+Sección con 2 columnas (invertida para variar el ritmo visual):
+ Izquierda: texto con subtítulo “Nuestra historia” y contenido claro:
+Comenzó en 2020, a inicios de la pandemia.
+
+Marcelo eligió este rubro porque le gusta vender y entiende de neumáticos.
+
+Desde el inicio: foco en calidad y atención personalizada.
+
+Derecha: colocar la 3ª imagen del negocio por dentro (la voy a adjuntar) con estilo prolijo (borde suave/sombra sutil).
+
+3) Diferenciales (4 tarjetas)
+Crear 4 tarjetas (grid 2x2 desktop, 1 columna mobile) con íconos simples y copy corto:
+Enfoque en motos 300cc+
+
+Asesoramiento personalizado (según moto/uso/estilo)
+
+Marcas top (Mitas y Dunlop)
+
+Compra fácil + envíos rápidos en Uruguay
+
+Diseño: tarjetas limpias, borde ligero, sombra suave, micro-hover (lift mínimo).
+
+Requisitos generales
+Responsive perfecto (desktop/tablet/mobile).
+
+Mantener el estilo premium y legible.
+
+No usar “equipo”, “staff”, “somos un team”.
+
+CTA suave opcional al final de FAQ: “Consultanos y te recomendamos el modelo ideal”.
+
