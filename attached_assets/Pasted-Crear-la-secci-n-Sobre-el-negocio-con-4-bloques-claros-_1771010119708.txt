@@ -1,0 +1,57 @@
+Crear la sección “Sobre el negocio” con 4 bloques claros, animados y alineados a la estrategia visual y de comunicación del sitio.
+
+1) Hero de introducción con animación de imágenes
+
+Estructura: Dos columnas.
+
+Izquierda: Título + breve introducción centrada en calidad, seguridad y atención personalizada para motociclistas.
+
+Derecha: Animación secuencial de las dos imágenes suministradas: primero aparece la primera imagen del negocio, luego aparece la segunda imagen y los elementos adicionales de esa imagen con animaciones suaves y profesionales (fade/slide).
+
+Texto sugerido para la mini introducción:
+“Calidad, seguridad y asesoría experta en neumáticos para tu moto. Desde 2020 acompañamos a motociclistas exigentes con productos premium y atención personalizada.”
+
+2) Historia del negocio
+
+Bloque con un título claro (“Nuestra historia”) y un párrafo contando:
+
+El negocio se inició en 2020, en plena pandemia.
+
+Marcelo eligió este rubro por su pasión por las motos y su conocimiento técnico en neumáticos.
+
+Desde el inicio se enfocó en calidad del producto y trato humano personalizado.
+
+3) Diferenciales en formato tarjetas
+
+Crear 4 tarjetas horizontales o verticales con icono y texto breve:
+
+Especialización en motos de 300cc en adelante – neumáticos de alto rendimiento.
+
+Atención personalizada – asesoría según estilo de conducción y objetivo de uso.
+
+Marcas premium – Mitas (Europa, top 5 mundial).
+
+Marcas confiables – Dunlop (Japón, top 5 mundial).
+
+Asegurar diseño limpio, buena separación y jerarquía visual.
+
+4) Preguntas frecuentes (FAQ)
+
+Investigar preguntas típicas de clientes de neumáticos para motos y responderlas con claridad, tono experto y orientado a la conversión.
+
+Ejemplo de estructura:
+
+¿Cuándo debo cambiar los neumáticos de mi moto?
+Respuesta con criterios de desgaste y seguridad.
+
+¿Qué diferencia hay entre neumáticos deportivos y touring?
+Respuesta comparativa simple.
+
+¿Cómo elijo el tamaño correcto de neumático?
+Respuesta con ejemplos fáciles según la moto.
+
+¿Ofrecen instalación o asesoría post-venta?
+Respuesta que destaque la atención personalizada.
+
+Estilo visual y colores
+Mantener diseño limpio y premium con predominancia de blanco, rojo y azul, orden y jerarquía que transmitan calidad y confianza.

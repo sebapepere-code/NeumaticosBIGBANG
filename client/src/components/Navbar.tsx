@@ -1,12 +1,22 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Menu, Search, ShoppingCart, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLocation, Link } from "wouter";
 
 export function Navbar() {
+  const [location, setLocation] = useLocation();
+  
   const scrollTo = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+    if (location !== "/") {
+      setLocation("/");
+      // Give time for route change then scroll
+      setTimeout(() => {
+        const element = document.getElementById(id);
+        if (element) element.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    } else {
+      const element = document.getElementById(id);
+      if (element) element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -19,16 +29,20 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="text-2xl font-display font-black tracking-tighter italic text-black cursor-pointer" onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}>
-            BIG <span className="text-primary">BANG</span>
-          </div>
+          <Link href="/">
+            <div className="text-2xl font-display font-black tracking-tighter italic text-black cursor-pointer">
+              BIG <span className="text-primary">BANG</span>
+            </div>
+          </Link>
         </div>
 
         <div className="hidden md:flex items-center gap-8 font-medium text-sm uppercase tracking-wide">
-          <button onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})} className="hover:text-primary transition-colors cursor-pointer">Inicio</button>
+          <button onClick={() => location === "/" ? window.scrollTo({top: 0, behavior: 'smooth'}) : setLocation("/")} className="hover:text-primary transition-colors cursor-pointer">Inicio</button>
           <button onClick={() => scrollTo('catalogo')} className="hover:text-primary transition-colors cursor-pointer">Catálogo</button>
           <button onClick={() => scrollTo('categorias')} className="hover:text-primary transition-colors cursor-pointer">Productos extra</button>
-          <button onClick={() => scrollTo('sobre-nosotros')} className="hover:text-primary transition-colors cursor-pointer">Sobre el negocio</button>
+          <Link href="/sobre-nosotros">
+            <button className={`hover:text-primary transition-colors cursor-pointer ${location === '/sobre-nosotros' ? 'text-primary font-bold' : ''}`}>Sobre el negocio</button>
+          </Link>
         </div>
 
         <div className="flex items-center gap-4">
