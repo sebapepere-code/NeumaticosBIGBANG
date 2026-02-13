@@ -1,0 +1,104 @@
+QUIERO QUE MODIFIQUES MI PROYECTO EXISTENTE (NO REHACER LA WEB) Y AGREGUES UN PANEL DE ADMINISTRACIÓN PROTEGIDO PARA GESTIONAR PRODUCTOS.
+
+Contexto:
+- La web ya está terminada. Solo falta agregar un sistema de administración para que el dueño pueda crear/editar/eliminar productos (neumáticos).
+- El panel NO debe exponer edición del sitio. Solo edición de “productos” guardados en base de datos.
+- Debe ser discreto y profesional: el visitante común solo ve un pequeño botón al final de la home.
+
+REQUISITOS DE UI / ACCESO:
+1) En la página de inicio (home), en la ÚLTIMA sección, abajo del todo a la derecha (lateral derecho), agregar un botoncito flotante/pegado al borde con ícono de “computadora” (tooltip: “Admin” o sin texto).
+2) Al hacer click:
+   - Abrir un modal/panel (drawer) con el título: “Acceso solo para administradores”.
+   - Mostrar primero pantalla de Login con Email + Password.
+   - Incluir opción “Crear cuenta” SOLO si el email está permitido (allowlist). Si no está permitido, mostrar mensaje: “Este correo no está autorizado.”
+3) Emails autorizados (allowlist):
+   - soriajoel66@gmail.com
+   - (dejar preparado para agregar más luego; idealmente una lista/variable en servidor)
+4) Una vez logueado correctamente, redirigir a una ruta protegida: /admin (o abrir el panel admin completo).
+
+BACKEND / STACK:
+- NO uses “Replit Database” si el proyecto ya usa otra cosa. Primero detectá el stack actual.
+- Si el proyecto ya usa Node/Express + React/Next/Vite, mantené esa arquitectura.
+- Base de datos: usar una DB persistente adecuada (Postgres si está disponible, o SQLite como fallback persistente). Debe ser persistente.
+- Implementar autenticación real con sesiones seguras:
+  - Preferible: cookies httpOnly + sesiones en servidor (o JWT en cookie httpOnly).
+  - Hash de contraseñas con bcrypt/argon2.
+  - Proteger rutas /admin y APIs con middleware de auth.
+
+MODELO DE DATOS (PRODUCTOS):
+Crear tabla/colección Product con campos:
+- id (uuid o autoincrement)
+- title (string) => nombre/título del neumático
+- description (text)
+- brand (string, opcional)
+- model (string) => modelo del neumático
+- sizes (array) => el neumático puede tener VARIAS MEDIDAS
+  - cada size: { width, profile, rim, extraLabel? } (ej: 120/70-17)
+- features (array de strings) => características
+- images (array) => múltiples imágenes
+  - guardar URLs (si se suben a storage) o rutas locales si se maneja filesystem
+- price (number, opcional si ya existe)
+- stock (number, opcional)
+- createdAt / updatedAt
+
+IMÁGENES (SUBIR Y EDITAR):
+- En el admin debe poder:
+  - Subir 1..N imágenes por producto
+  - Ver miniaturas
+  - Eliminar/reordenar imágenes
+- Si hay Storage disponible (tipo S3/Supabase/Cloudinary), configurarlo. Si no, implementar upload local con multer y servir archivos estáticos con rutas seguras.
+- Validar tipo de archivo (jpg/png/webp) y tamaño máximo.
+
+FUNCIONALIDAD ADMIN (CRUD COMPLETO):
+En /admin crear una interfaz limpia:
+A) Lista de productos:
+- Tabla/cards con: imagen principal, título, modelo, medidas (resumen), botones: Editar / Eliminar
+- Búsqueda por título/modelo
+B) Crear producto:
+- Formulario con:
+  - Título
+  - Descripción
+  - Modelo
+  - Marca (opcional)
+  - Medidas: UI para agregar múltiples medidas (botón “+ Agregar medida”)
+  - Características: UI para agregar múltiples características (chips o lista)
+  - Subir imágenes (multi-upload)
+  - (Opcional) precio y stock si existe en el proyecto
+  - Botón Guardar
+C) Editar producto:
+- Mismo formulario precargado
+- Permitir actualizar texto, medidas, características e imágenes
+D) Eliminar producto:
+- Confirmación (modal) antes de borrar
+
+INTEGRACIÓN CON LA WEB PÚBLICA (SIN CAMBIAR DISEÑO):
+- La web pública debe leer los productos desde la base de datos y mostrarlos donde corresponda (sección catálogo/productos).
+- Mantener el diseño actual: solo cambiar la fuente de datos (de hardcode a DB).
+- Si el sitio ya tiene componentes de productos, adaptarlos para consumir /api/products.
+- Endpoints mínimos:
+  - GET /api/products (público)
+  - GET /api/products/:id (público)
+  - POST /api/admin/products (protegido)
+  - PUT /api/admin/products/:id (protegido)
+  - DELETE /api/admin/products/:id (protegido)
+  - POST /api/admin/upload (protegido) o integrado a products
+
+SEGURIDAD / DETALLES IMPORTANTES:
+- No debe existir “registro abierto”. Solo allowlist por email.
+- Rate limit básico en login.
+- Manejar errores con mensajes claros.
+- En producción, forzar cookies seguras cuando aplique.
+- Ocultar el botón admin visualmente: pequeño, elegante, no invasivo. Debe verse profesional (nada de “panel de Replit”).
+- El visitante no autenticado jamás debe ver el dashboard.
+
+PASOS QUE QUIERO QUE HAGAS:
+1) Analizá la estructura del repo y detectá stack (framework y rutas).
+2) Proponé exactamente qué archivos vas a crear/modificar (lista).
+3) Implementá backend + DB migrations/ORM si aplica.
+4) Implementá auth + allowlist.
+5) Implementá UI /admin.
+6) Conectá la sección pública de productos a la DB.
+7) Probá el flujo completo: crear producto -> aparece en home -> editar -> cambios se reflejan -> eliminar.
+
+CRITERIO DE ÉXITO:
+- Yo puedo loguearme con soriajoel66@gmail.com, crear y editar neumáticos con múltiples medidas e imágenes, y esos cambios quedan persistentes y se ven en la web pública sin romper el diseño.
