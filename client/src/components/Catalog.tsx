@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Filter, ChevronDown, ShoppingCart } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useCartStore } from "@/store/cartStore";
 
 // Mock Data Generation
 const BRANDS = ["Mitas", "Dunlop", "Pirelli", "Michelin", "Metzeler"];
@@ -31,8 +32,16 @@ export function Catalog() {
   const [selectedSize, setSelectedSize] = useState<string>("all");
   const [showAll, setShowAll] = useState(false);
   const { toast } = useToast();
+  const { addItem } = useCartStore();
 
   const handleAddToCart = (product: typeof PRODUCTS[0]) => {
+    addItem({
+      id: product.id,
+      name: `${product.brand} ${product.model}`,
+      brand: product.brand,
+      price: product.price,
+      image: product.image,
+    });
     toast({
       title: "Agregado al carrito",
       description: `${product.brand} ${product.model} se agregó correctamente.`,
@@ -48,7 +57,7 @@ export function Catalog() {
     return true;
   });
 
-  // Responsive limit: 16 on desktop, 8 on mobile (handled by media query in CSS or simple check)
+  // Responsive limit: 16 on desktop, 8 on mobile
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const initialLimit = isMobile ? 8 : 16;
   
@@ -64,24 +73,24 @@ export function Catalog() {
       <div className="container mx-auto px-4 relative z-10">
         
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <h2 className="text-xs md:text-sm font-bold text-primary tracking-widest uppercase">Catálogo Completo</h2>
-          <h3 className="text-[1.75rem] md:text-[2.5rem] font-display font-black italic text-gray-900 leading-tight">
+          <h2 className="text-xs font-bold text-primary tracking-widest uppercase">Catálogo Completo</h2>
+          <h3 className="text-3xl md:text-4xl font-display font-black italic text-gray-900 leading-tight">
             Elegí el neumático ideal según <br/>tu moto y estilo de conducción
           </h3>
-          <p className="text-gray-500">
+          <p className="text-gray-500 text-sm md:text-base max-w-lg mx-auto">
             Utilizá nuestro filtro avanzado para encontrar la cubierta perfecta para tu máquina.
           </p>
         </div>
 
         <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-12 flex flex-col md:flex-row gap-4 items-center justify-between sticky top-24 z-30">
-          <div className="flex items-center gap-2 text-gray-900 font-bold">
-            <Filter className="w-5 h-5 text-primary" />
+          <div className="flex items-center gap-2 text-gray-900 font-bold text-sm">
+            <Filter className="w-4 h-4 text-primary" />
             <span>Filtrar por:</span>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full md:w-auto">
             <Select onValueChange={setSelectedBrand} value={selectedBrand}>
-              <SelectTrigger className="w-full md:w-[180px] border-gray-200">
+              <SelectTrigger className="w-full md:w-[180px] border-gray-200 h-9 text-sm">
                 <SelectValue placeholder="Marca" />
               </SelectTrigger>
               <SelectContent>
@@ -91,7 +100,7 @@ export function Catalog() {
             </Select>
 
             <Select onValueChange={setSelectedSize} value={selectedSize}>
-              <SelectTrigger className="w-full md:w-[180px] border-gray-200">
+              <SelectTrigger className="w-full md:w-[180px] border-gray-200 h-9 text-sm">
                 <SelectValue placeholder="Medida" />
               </SelectTrigger>
               <SelectContent>
@@ -101,7 +110,7 @@ export function Catalog() {
             </Select>
 
              <Select onValueChange={setSelectedUsage} value={selectedUsage}>
-              <SelectTrigger className="w-full md:w-[180px] border-gray-200">
+              <SelectTrigger className="w-full md:w-[180px] border-gray-200 h-9 text-sm">
                 <SelectValue placeholder="Uso" />
               </SelectTrigger>
               <SelectContent>
@@ -110,7 +119,7 @@ export function Catalog() {
               </SelectContent>
             </Select>
             
-            <Button variant="outline" className="border-gray-200 text-gray-600 hover:text-primary hover:border-primary transition-colors" onClick={() => {
+            <Button variant="outline" className="border-gray-200 text-gray-600 hover:text-primary hover:border-primary transition-colors h-9 text-sm" onClick={() => {
               setSelectedBrand("all");
               setSelectedSize("all");
               setSelectedUsage("all");
@@ -180,7 +189,7 @@ export function Catalog() {
                     <CardFooter className="p-6 pt-0">
                       <Button 
                         onClick={() => handleAddToCart(product)}
-                        className="w-full bg-gray-900 hover:bg-primary text-white font-bold tracking-wide transition-all duration-300 group-hover:shadow-lg"
+                        className="w-full bg-gray-900 hover:bg-primary text-white font-bold tracking-wide transition-all duration-300 group-hover:shadow-lg h-10 text-sm"
                       >
                         <ShoppingCart className="w-4 h-4 mr-2" />
                         COMPRAR

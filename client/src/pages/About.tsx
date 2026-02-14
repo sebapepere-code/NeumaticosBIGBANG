@@ -71,12 +71,12 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="space-y-6 relative z-10"
           >
-            <h1 className="text-[2.5rem] md:text-[3.25rem] font-display font-black italic text-gray-900 leading-tight uppercase">
+            <h1 className="text-3xl md:text-4xl font-display font-black italic text-gray-900 leading-tight uppercase">
               ASESORAMIENTO <br/>
               <span className="text-primary">REAL</span>
             </h1>
             <div className="w-20 h-1 bg-primary rounded-full" />
-            <p className="text-gray-600 text-base md:text-lg font-light leading-relaxed max-w-lg">
+            <p className="text-gray-600 text-sm md:text-base font-light leading-relaxed max-w-lg">
               Especialistas en neumáticos para motos de 300cc en adelante. 
               Priorizamos tu seguridad con asesoramiento experto según tu uso, 
               estilo de conducción y envíos rápidos a todo el país.

@@ -5,6 +5,8 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ShoppingCart } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useCartStore } from "@/store/cartStore";
+import { useEffect } from "react";
 
 const CATEGORY_DATA = {
   baterias: {
@@ -12,7 +14,7 @@ const CATEGORY_DATA = {
     description: "Energía confiable para cada arranque. Baterías de alta durabilidad para todo tipo de motos.",
     image: "/assets/cat-battery.png",
     products: Array.from({ length: 8 }).map((_, i) => ({
-      id: i,
+      id: i + 100, // Different ID range
       name: `Batería Pro-Line ${i + 1}00`,
       brand: "Bosch",
       desc: "Libre mantenimiento",
@@ -25,7 +27,7 @@ const CATEGORY_DATA = {
     description: "Protección máxima para tu motor. Sintéticos y minerales de las mejores marcas del mercado.",
     image: "/assets/cat-oil.png",
     products: Array.from({ length: 8 }).map((_, i) => ({
-      id: i,
+      id: i + 200, // Different ID range
       name: `Aceite Ultra Synth ${i + 1}0W40`,
       brand: "Motul",
       desc: "Protección térmica",
@@ -38,7 +40,7 @@ const CATEGORY_DATA = {
     description: "Estilo y ligereza. Llantas de aleación diseñadas para mejorar el rendimiento y la estética.",
     image: "/assets/cat-rim.png",
     products: Array.from({ length: 8 }).map((_, i) => ({
-      id: i,
+      id: i + 300, // Different ID range
       name: `Llanta Sport Light R${i + 17}`,
       brand: "Enkei",
       desc: "Aleación ligera",
@@ -51,10 +53,22 @@ const CATEGORY_DATA = {
 export default function CategoryPage({ params }: { params: { slug: string } }) {
   const category = CATEGORY_DATA[params.slug as keyof typeof CATEGORY_DATA];
   const { toast } = useToast();
+  const { addItem } = useCartStore();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [params.slug]);
 
   if (!category) return <div>Categoría no encontrada</div>;
 
   const handleAddToCart = (product: any) => {
+    addItem({
+      id: product.id,
+      name: product.name,
+      brand: product.brand,
+      price: product.price,
+      image: product.image,
+    });
     toast({
       title: "Agregado al carrito",
       description: `${product.name} se agregó correctamente.`,
@@ -78,10 +92,10 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
             animate={{ opacity: 1, x: 0 }}
             className="space-y-6"
           >
-            <h1 className="text-[2.25rem] md:text-[3.5rem] font-display font-black italic text-gray-900 uppercase">
+            <h1 className="text-3xl md:text-5xl font-display font-black italic text-gray-900 uppercase">
               {category.title}
             </h1>
-            <p className="text-gray-500 text-base md:text-xl max-w-md font-light leading-relaxed">
+            <p className="text-gray-500 text-sm md:text-lg max-w-md font-light leading-relaxed">
               {category.description}
             </p>
           </motion.div>
@@ -123,7 +137,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                   <CardFooter className="p-6 pt-0">
                     <Button 
                       onClick={() => handleAddToCart(product)}
-                      className="w-full bg-gray-900 hover:bg-primary transition-colors font-bold uppercase tracking-wider"
+                      className="w-full bg-gray-900 hover:bg-primary transition-colors font-bold uppercase tracking-wider h-10 text-sm"
                     >
                       <ShoppingCart className="w-4 h-4 mr-2" />
                       COMPRAR
