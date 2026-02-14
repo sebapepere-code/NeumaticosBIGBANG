@@ -71,13 +71,12 @@ export default function About() {
             transition={{ duration: 0.8 }}
             className="space-y-6 relative z-10"
           >
-            <h1 className="text-4xl md:text-5xl font-display font-black italic text-gray-900 leading-tight uppercase">
-              Calidad y <br/>
-              <span className="text-primary">asesoramiento real</span> <br/>
-              para tu moto
+            <h1 className="text-[2.5rem] md:text-[3.25rem] font-display font-black italic text-gray-900 leading-tight uppercase">
+              ASESORAMIENTO <br/>
+              <span className="text-primary">REAL</span>
             </h1>
             <div className="w-20 h-1 bg-primary rounded-full" />
-            <p className="text-gray-600 text-lg md:text-xl font-light leading-relaxed max-w-lg">
+            <p className="text-gray-600 text-base md:text-lg font-light leading-relaxed max-w-lg">
               Especialistas en neumáticos para motos de 300cc en adelante. 
               Priorizamos tu seguridad con asesoramiento experto según tu uso, 
               estilo de conducción y envíos rápidos a todo el país.
@@ -98,7 +97,7 @@ export default function About() {
             <div className="relative w-full h-full flex items-center justify-center">
                {/* Layer 1: Store Full Composite (Fades in to reveal bikes/wheels) - NO BASE IMAGE */}
                <motion.img 
-                 src="/assets/store-full-v2.png" 
+                 src="/assets/store-new-hero.png" 
                  alt="Big Bang Storefront Complete" 
                  initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
                  animate={{ opacity: 1, clipPath: "inset(0 0 0 0)" }}
@@ -127,11 +126,11 @@ export default function About() {
              className="space-y-8 order-1"
           >
             <div className="space-y-4">
-              <h2 className="text-3xl font-display font-bold text-gray-900">Nuestra Historia</h2>
-              <p className="text-gray-600 text-lg leading-relaxed font-light">
+              <h2 className="text-[1.75rem] md:text-[2rem] font-display font-black italic text-gray-900 leading-tight">Nuestra Historia</h2>
+              <p className="text-gray-600 text-base md:text-lg leading-relaxed font-light">
                 Big Bang comenzó en <span className="text-gray-900 font-semibold">2020</span>, enfrentando los desafíos de la pandemia global. Fue en ese momento cuando Marcelo decidió volcar su experiencia técnica y su pasión por las ventas en este proyecto.
               </p>
-              <p className="text-gray-600 text-lg leading-relaxed font-light">
+              <p className="text-gray-600 text-base md:text-lg leading-relaxed font-light">
                 Desde el inicio, el objetivo fue claro: no solo vender neumáticos, sino ofrecer <span className="text-primary font-medium">calidad y atención personalizada</span>. Entendemos las necesidades del motociclista porque hablamos el mismo idioma.
               </p>
             </div>
@@ -171,8 +170,8 @@ export default function About() {
             viewport={{ once: true }}
             className="text-center mb-16 space-y-2"
           >
-            <h2 className="text-primary font-bold tracking-widest uppercase text-sm">¿Por qué elegirnos?</h2>
-            <h3 className="text-3xl font-display font-bold text-gray-900">Nuestros Diferenciales</h3>
+            <h2 className="text-primary font-bold tracking-widest uppercase text-xs md:text-sm">¿Por qué elegirnos?</h2>
+            <h3 className="text-[1.75rem] md:text-[2rem] font-display font-black italic text-gray-900 leading-tight">Nuestros Diferenciales</h3>
           </motion.div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -188,8 +187,8 @@ export default function About() {
                   <div className="w-12 h-12 bg-gray-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary/10 transition-colors">
                     {item.icon}
                   </div>
-                  <h4 className="text-lg font-display font-bold text-gray-900 mb-3">{item.title}</h4>
-                  <p className="text-gray-500 font-light text-sm leading-relaxed">{item.desc}</p>
+                  <h4 className="text-base md:text-lg font-display font-bold text-gray-900 mb-3">{item.title}</h4>
+                  <p className="text-gray-500 font-light text-xs md:text-sm leading-relaxed">{item.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -204,17 +203,17 @@ export default function About() {
         
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center mb-16 space-y-2">
-            <h2 className="text-primary font-bold tracking-widest uppercase text-sm">Dudas Frecuentes</h2>
-            <h3 className="text-3xl font-display font-bold text-gray-900">Preguntas Habituales</h3>
+            <h2 className="text-primary font-bold tracking-widest uppercase text-xs md:text-sm">Dudas Frecuentes</h2>
+            <h3 className="text-[1.75rem] md:text-[2rem] font-display font-black italic text-gray-900 leading-tight">Preguntas Habituales</h3>
           </div>
 
           <Accordion type="single" collapsible className="w-full space-y-4 mb-12">
             {FAQS.map((faq, idx) => (
               <AccordionItem key={idx} value={`item-${idx}`} className="border border-gray-200/60 rounded-xl px-6 bg-white shadow-sm">
-                <AccordionTrigger className="text-left font-display font-bold text-gray-800 hover:text-primary transition-colors hover:no-underline py-5 text-base">
+                <AccordionTrigger className="text-left font-display font-bold text-gray-800 hover:text-primary transition-colors hover:no-underline py-5 text-sm md:text-base">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-gray-600 font-light leading-relaxed pb-6 text-base">
+                <AccordionContent className="text-gray-600 font-light leading-relaxed pb-6 text-sm md:text-base">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>
@@ -222,8 +221,8 @@ export default function About() {
           </Accordion>
 
           <div className="text-center">
-             <p className="text-gray-500 mb-4 font-light">¿Tenés otra consulta específica?</p>
-             <Button className="bg-gray-900 hover:bg-primary text-white rounded-full px-8 py-6 font-bold tracking-wide shadow-lg hover:shadow-xl transition-all">
+             <p className="text-gray-500 mb-4 font-light text-sm md:text-base">¿Tenés otra consulta específica?</p>
+             <Button className="bg-gray-900 hover:bg-primary text-white rounded-full px-8 py-6 font-bold tracking-wide shadow-lg hover:shadow-xl transition-all text-sm md:text-base">
                Consultanos y te recomendamos el modelo ideal
              </Button>
           </div>

@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Filter, ChevronDown } from "lucide-react";
+import { Filter, ChevronDown, ShoppingCart } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 // Mock Data Generation
 const BRANDS = ["Mitas", "Dunlop", "Pirelli", "Michelin", "Metzeler"];
@@ -29,6 +30,14 @@ export function Catalog() {
   const [selectedUsage, setSelectedUsage] = useState<string>("all");
   const [selectedSize, setSelectedSize] = useState<string>("all");
   const [showAll, setShowAll] = useState(false);
+  const { toast } = useToast();
+
+  const handleAddToCart = (product: typeof PRODUCTS[0]) => {
+    toast({
+      title: "Agregado al carrito",
+      description: `${product.brand} ${product.model} se agregó correctamente.`,
+    });
+  };
 
   const isFiltering = selectedBrand !== "all" || selectedUsage !== "all" || selectedSize !== "all";
 
@@ -40,17 +49,6 @@ export function Catalog() {
   });
 
   // Responsive limit: 16 on desktop, 8 on mobile (handled by media query in CSS or simple check)
-  // Since we can't easily check window width in SSR/static build without hydration mismatch, we'll use a CSS approach or just default to 8 then 16.
-  // Actually, simplest is to use a prop or state, but let's stick to the prompt: 16 desktop, 8 mobile.
-  // We can just show 8 and have the "Show More" reveal the rest. 
-  // Wait, prompt says: Desktop 16, Mobile 8. 
-  // Let's rely on a simple slice and use `hidden` classes for 9-16 on mobile if possible, but structure is dynamic.
-  // Better approach: Show 16 by default, but hide 9-16 on mobile via CSS? No, they are cards.
-  // Let's use a conservative 8 for initial state on mobile? 
-  // We'll use a `useMobile` hook if available, or just standard 8 for all and load more?
-  // Prompt is specific: "Desktop 16, Mobile 8". 
-  // Let's implement a check.
-
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   const initialLimit = isMobile ? 8 : 16;
   
@@ -58,12 +56,16 @@ export function Catalog() {
   const hasMore = !isFiltering && !showAll && filteredProducts.length > initialLimit;
 
   return (
-    <section className="py-24 bg-gray-50" id="catalogo">
-      <div className="container mx-auto px-4">
+    <section className="py-24 bg-gray-50 relative overflow-hidden" id="catalogo">
+      {/* Background decoration */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-50/50 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-red-50/30 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/3 pointer-events-none" />
+
+      <div className="container mx-auto px-4 relative z-10">
         
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <h2 className="text-sm font-bold text-primary tracking-widest uppercase">Catálogo Completo</h2>
-          <h3 className="text-3xl md:text-4xl font-display font-bold text-gray-900">
+          <h2 className="text-xs md:text-sm font-bold text-primary tracking-widest uppercase">Catálogo Completo</h2>
+          <h3 className="text-[1.75rem] md:text-[2.5rem] font-display font-black italic text-gray-900 leading-tight">
             Elegí el neumático ideal según <br/>tu moto y estilo de conducción
           </h3>
           <p className="text-gray-500">
@@ -130,7 +132,7 @@ export function Catalog() {
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <Card className="h-full border-none shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden bg-white">
+                  <Card className="h-full border-none shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden bg-white flex flex-col justify-between">
                     <CardContent className="p-0 relative">
                        <div className="bg-gray-100/50 p-8 h-64 flex items-center justify-center relative overflow-hidden group-hover:bg-gray-100 transition-colors">
                           <img 
@@ -170,11 +172,18 @@ export function Catalog() {
                                {product.displacement}
                             </span>
                          </div>
+                         <div className="text-xl font-bold text-gray-900 pt-2">
+                           ${product.price}
+                         </div>
                        </div>
                     </CardContent>
                     <CardFooter className="p-6 pt-0">
-                      <Button className="w-full bg-gray-900 hover:bg-primary text-white font-bold tracking-wide transition-all duration-300">
-                        CONSULTAR
+                      <Button 
+                        onClick={() => handleAddToCart(product)}
+                        className="w-full bg-gray-900 hover:bg-primary text-white font-bold tracking-wide transition-all duration-300 group-hover:shadow-lg"
+                      >
+                        <ShoppingCart className="w-4 h-4 mr-2" />
+                        COMPRAR
                       </Button>
                     </CardFooter>
                   </Card>

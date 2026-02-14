@@ -3,6 +3,8 @@ import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ShoppingCart } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 const CATEGORY_DATA = {
   baterias: {
@@ -14,6 +16,7 @@ const CATEGORY_DATA = {
       name: `Batería Pro-Line ${i + 1}00`,
       brand: "Bosch",
       desc: "Libre mantenimiento",
+      price: 85 + i * 5,
       image: "/assets/cat-battery.png"
     }))
   },
@@ -26,6 +29,7 @@ const CATEGORY_DATA = {
       name: `Aceite Ultra Synth ${i + 1}0W40`,
       brand: "Motul",
       desc: "Protección térmica",
+      price: 25 + i * 2,
       image: "/assets/cat-oil.png"
     }))
   },
@@ -38,6 +42,7 @@ const CATEGORY_DATA = {
       name: `Llanta Sport Light R${i + 17}`,
       brand: "Enkei",
       desc: "Aleación ligera",
+      price: 180 + i * 15,
       image: "/assets/cat-rim.png"
     }))
   }
@@ -45,8 +50,16 @@ const CATEGORY_DATA = {
 
 export default function CategoryPage({ params }: { params: { slug: string } }) {
   const category = CATEGORY_DATA[params.slug as keyof typeof CATEGORY_DATA];
+  const { toast } = useToast();
 
   if (!category) return <div>Categoría no encontrada</div>;
+
+  const handleAddToCart = (product: any) => {
+    toast({
+      title: "Agregado al carrito",
+      description: `${product.name} se agregó correctamente.`,
+    });
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -65,10 +78,10 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
             animate={{ opacity: 1, x: 0 }}
             className="space-y-6"
           >
-            <h1 className="text-5xl font-display font-black italic text-gray-900 uppercase">
+            <h1 className="text-[2.25rem] md:text-[3.5rem] font-display font-black italic text-gray-900 uppercase">
               {category.title}
             </h1>
-            <p className="text-gray-500 text-xl max-w-md font-light leading-relaxed">
+            <p className="text-gray-500 text-base md:text-xl max-w-md font-light leading-relaxed">
               {category.description}
             </p>
           </motion.div>
@@ -93,20 +106,27 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
-                <Card className="h-full border-none shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden">
+                <Card className="h-full border-none shadow-sm hover:shadow-xl transition-all duration-300 group overflow-hidden flex flex-col justify-between">
                   <CardContent className="p-0">
                     <div className="bg-gray-100/50 p-8 h-64 flex items-center justify-center">
                       <img src={product.image} alt={product.name} className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500" />
                     </div>
                     <div className="p-6">
                       <Badge variant="secondary" className="mb-2">{product.brand}</Badge>
-                      <h3 className="text-xl font-display font-bold text-gray-900 group-hover:text-primary transition-colors">{product.name}</h3>
+                      <h3 className="text-lg font-display font-bold text-gray-900 group-hover:text-primary transition-colors">{product.name}</h3>
                       <p className="text-gray-500 text-sm mt-1">{product.desc}</p>
+                      <div className="text-xl font-bold text-gray-900 pt-2">
+                        ${product.price}
+                      </div>
                     </div>
                   </CardContent>
                   <CardFooter className="p-6 pt-0">
-                    <Button className="w-full bg-gray-900 hover:bg-primary transition-colors font-bold uppercase tracking-wider">
-                      Consultar
+                    <Button 
+                      onClick={() => handleAddToCart(product)}
+                      className="w-full bg-gray-900 hover:bg-primary transition-colors font-bold uppercase tracking-wider"
+                    >
+                      <ShoppingCart className="w-4 h-4 mr-2" />
+                      COMPRAR
                     </Button>
                   </CardFooter>
                 </Card>

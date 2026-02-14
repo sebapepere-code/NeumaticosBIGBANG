@@ -31,7 +31,7 @@ export function Hero() {
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-                className="text-4xl md:text-5xl lg:text-6xl font-display font-black italic leading-[1.1] md:leading-[0.9] text-gray-900"
+                className="text-[2.25rem] md:text-[3.5rem] lg:text-[4.5rem] font-display font-black italic leading-[1.1] md:leading-[0.9] text-gray-900"
               >
                 NEUMÁTICOS DE CALIDAD MUNDIAL CON ENTREGA RÁPIDA EN <span className="text-accent">URUGUAY</span>
               </motion.h1>
@@ -41,7 +41,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="text-gray-500 text-lg md:text-xl max-w-xl font-light leading-relaxed"
+              className="text-gray-500 text-base md:text-lg max-w-xl font-light leading-relaxed"
             >
               Especialistas en neumáticos para motos de <span className="text-accent font-semibold">300cc en adelante</span>. 
               Te asesoramos según tu moto, tu uso y tu estilo de conducción. Trabajamos con marcas top como Mitas y Dunlop, con envíos rápidos a todo el país.
@@ -56,10 +56,10 @@ export function Hero() {
             <Button 
               size="lg" 
               onClick={scrollToCatalog}
-              className="bg-primary hover:bg-primary/90 text-white rounded-full px-10 py-7 text-lg font-bold tracking-wider group transition-all duration-300 shadow-xl hover:shadow-primary/20 hover:scale-105 active:scale-95"
+              className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 py-6 text-base md:text-lg font-bold tracking-wider group transition-all duration-300 shadow-xl hover:shadow-primary/20 hover:scale-105 active:scale-95"
             >
               VER CATÁLOGO
-              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="ml-2 w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
           </motion.div>
         </div>

@@ -1,0 +1,17 @@
+Bien vamos a seguir haciendo algunas modificaciones y mejoras:
+1) mejorar la sección 1 de la página sobre el negocio básicamente quiero que reemplaces la imagen existente que hay del negocio y la cambies por lo que te acabo de pasar es lo mismo pero no está la rueda de abajo que se ve cortada además quiero que mejores y modifiques el diseño a uno mucho más elegante como el de la segunda imagen que te mandé de una inmobiliaria en vez de decir asesoramiento real para tu moto debe decir solo asesoramiento real y debe verse con la tipografía del título que hay en la imagen que te mandé la descripción ya existente en la página tiene que estar a la izquierda del negocio y el negocio debe estar en el medio así como está en la imagen de referencia que te mandé de la inmobiliaria y además debes borrar las animaciones que tienen actualmente y debes agregar la siguientes animaciones: aparecer con una animación de aparición y una animación que está chiquito y se va agrandando a su tamaño natural
+2) en celular los títulos deben aparecer dos píxeles más chiquitos y en computadora lo mismo achicar un poco más los títulos además en celular las descripciones Como por ejemplo la que está en el inicio y la que está en sobre el negocio deben achicarse dos píxeles también y el botón de Ver catálogo en el celular debe estar más chiquito Ah además el título en catálogo completo que dice elige el neumático ideal Según tu moto y estilo de conducción también debe estar un poco más chiquito
+3) reemplaza todos los textos en los botones que dicen consultar por comprar y cuando se compre algo se debe agregar al carrito y en el carrito debe poderse seleccionar y enviar a un apartado del carrito para poder hacer la compra
+4) fíjate cuando se aprieta algún link para ir a otro apartado Como por ejemplo cuando se aprietan los lubricantes llantas o baterías que mandan abajo del todo por lo menos en el celular en vez de mandarlo arriba del todo corregí eso para que siempre al apretar un apartado los mande arriba del todo al menos que claramente sea un link a una sección que no está arriba del todo yfíjate Porque seguramente hayan más de los que te mencioné Como por ejemplo el sobre el negocio en la computadora también te manda para abajo
+5) Mejora general del fondo y estilo visual (referencia obligatoria)
+Te envié una imagen de referencia (la tercera imagen) que debe usarse únicamente como inspiración visual, especialmente en:
+Estilo general del fondo
+Uso de degradados
+Profundidad visual
+Sensación de diseño moderno y premium
+No se trata de copiar el diseño, sino de elevar el nivel visual del fondo, que actualmente se ve demasiado básico.
+Requisitos específicos:
+Implementar fondos con degradados suaves y desenfocados, similares al estilo de la imagen de referencia.
+Usar principalmente azules, combinados con rojos de forma equilibrada (el rojo también debe estar presente, no eliminarlo).
+Los degradados deben aportar profundidad y contraste, sin competir con el contenido principal.
+Evitar fondos planos o blancos sin tratamiento visual.
