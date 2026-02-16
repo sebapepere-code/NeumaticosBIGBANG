@@ -45,7 +45,7 @@ export function CartDrawer() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, x: -10 }}
-                  className="flex gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm"
+                  className="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-100 shadow-sm relative overflow-hidden"
                 >
                   <div className="w-20 h-20 bg-gray-50 rounded-lg flex items-center justify-center p-2 shrink-0">
                     <img src={item.image} alt={item.name} className="w-full h-full object-contain" />
@@ -75,7 +75,8 @@ export function CartDrawer() {
                   </div>
                   <button
                     onClick={() => removeItem(item.id)}
-                    className="absolute top-2 right-2 p-1 text-gray-300 hover:text-red-500 transition-colors"
+                    className="bg-red-500 hover:bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center transition-colors ml-auto shrink-0"
+                    aria-label="Eliminar producto"
                   >
                     <X className="w-4 h-4" />
                   </button>

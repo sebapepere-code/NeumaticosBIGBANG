@@ -5,9 +5,19 @@ import { Categories } from "@/components/Categories";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background font-sans selection:bg-primary/20">
+    <div className="min-h-screen font-sans selection:bg-primary/20 relative" style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}>
+      {/* CAPA 2 - Blobs Decorativos */}
+      {/* Blob Rojo (Top-Left) */}
+      <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-red-500/20 blur-3xl rounded-full z-0 pointer-events-none" />
+
+      {/* Blob Azul (Bottom-Right) */}
+      <div className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 w-[500px] h-[500px] bg-blue-500/15 blur-3xl rounded-full z-0 pointer-events-none" />
+
+      {/* Blob Blanco-Azul (Center) */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-white/40 to-blue-400/10 blur-2xl rounded-full z-0 pointer-events-none" />
+
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <div id="inicio">
           <Hero />
         </div>

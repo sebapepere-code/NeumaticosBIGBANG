@@ -1,0 +1,177 @@
+CONTEXTO
+Actúa como un Lead Developer y Director de Arte. Vas a modificar un proyecto existente de e-commerce. Necesito 3 mejoras críticas que deben implementarse con precisión quirúrgica.
+
+MEJORA 1: REDISEÑO DEL CARRITO (UX CRÍTICO)
+Problema actual: El botón de eliminar producto (X) está superpuesto sobre el producto, causando eliminaciones accidentales al intentar revisar el carrito.
+Solución técnica:
+
+Ubicar el archivo: Busca el componente del carrito (probablemente Cart.jsx, ShoppingCart.jsx o similar en /src/components/)
+Reestructurar el layout del item:
+
+   Estructura actual (problemática):
+   [Imagen del Producto con X encima] | [Info del Producto]
+   
+   Estructura nueva (segura):
+   [Imagen] | [Info del Producto] | [Botón X separado]
+
+Implementación específica:
+
+Cambia el contenedor del item a flex items-center gap-4
+La imagen debe ser: w-20 h-20 object-cover rounded-lg
+Info del producto: flex-1 (para que ocupe el espacio disponible)
+Botón eliminar (X): ml-auto (para pegarlo a la derecha)
+El botón X debe tener: bg-red-500 hover:bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center transition-colors
+
+
+Criterios de aceptación (Definition of Done):
+
+✅ El botón X está físicamente separado del producto (mínimo 16px de gap)
+✅ No hay overlap entre elementos clickeables
+✅ El hover del botón X es claramente visible (cambio de color notorio)
+✅ En mobile (< 640px) el layout sigue siendo funcional sin overlaps
+
+
+
+
+MEJORA 2: FONDOS PREMIUM CON BLOBS
+Archivos a modificar:
+
+Página de inicio (probablemente Home.jsx o index.jsx)
+Página "Sobre el Negocio" (About.jsx o similar)
+
+Para AMBAS páginas, aplica esta estructura de capas:
+CAPA 1 - Fondo Base:
+cssbackground: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)
+```
+
+**CAPA 2 - Blobs Decorativos (CRÍTICO: z-index correcto):**
+
+Agrega estos 3 orbes de luz desenfocados:
+
+**Blob Rojo (Top-Left):**
+- Posición: `absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2`
+- Tamaño: `w-96 h-96`
+- Color: `bg-red-500/20` (rojo con 20% opacidad)
+- Blur: `blur-3xl`
+- z-index: `z-0` o `z-[-1]`
+
+**Blob Azul (Bottom-Right):**
+- Posición: `absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2`
+- Tamaño: `w-[500px] h-[500px]`
+- Color: `bg-blue-500/15` (azul con 15% opacidad)
+- Blur: `blur-3xl`
+- z-index: `z-0`
+
+**Blob Blanco-Azul (Center):**
+- Posición: `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2`
+- Tamaño: `w-[600px] h-[600px]`
+- Color: `bg-gradient-to-br from-white/40 to-blue-400/10`
+- Blur: `blur-2xl`
+- z-index: `z-0`
+
+**CAPA 3 - Contenido (DEBE estar encima):**
+- Wrappea todo el contenido en un div con: `relative z-10`
+- Esto asegura que texto y elementos sean clickeables
+
+**Criterios de aceptación:**
+- ✅ Los blobs están visibles pero NO opacan el texto
+- ✅ La paleta rojo-blanco-azul es evidente pero sutil
+- ✅ El texto tiene contraste legible (usa `text-gray-900` para títulos)
+- ✅ Los blobs NO se mueven ni parpadean al hacer scroll
+
+---
+
+## MEJORA 3: HERO SECTION "SOBRE EL NEGOCIO" - RÉPLICA EXACTA
+
+**CONTEXTO CRÍTICO:** Tengo una imagen de referencia. NO quiero que copies su contenido, quiero que REPLIQUES su estructura de layout exacta.
+
+### Análisis de la imagen de referencia:
+
+**Layout a replicar:**
+```
+[LADO IZQUIERDO - 50% ancho]           [LADO DERECHO - 50% ancho]
+- Título grande arriba                  - Imagen grande
+- Descripción abajo del título          - Animación de entrada
+Implementación paso a paso:
+1. Estructura del contenedor principal:
+jsx<section className="relative min-h-screen flex items-center overflow-hidden">
+  {/* Aquí van los blobs del punto 2 */}
+  <div className="relative z-10 container mx-auto px-6">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      {/* COLUMNA IZQUIERDA */}
+      {/* COLUMNA DERECHA */}
+    </div>
+  </div>
+</section>
+2. COLUMNA IZQUIERDA (Texto):
+jsx<div className="space-y-6">
+  <h1 className="text-6xl lg:text-7xl font-bold text-gray-900 leading-tight">
+    Asesoramiento<br />Real
+  </h1>
+  <p className="text-xl text-gray-600 max-w-lg leading-relaxed">
+    [Tu descripción del negocio aquí. Mantén 2-3 líneas máximo]
+  </p>
+</div>
+3. COLUMNA DERECHA (Imagen con animación):
+Instala framer-motion si no está:
+bashnpm install framer-motion
+Implementación de la animación:
+jsximport { motion } from 'framer-motion'
+
+<motion.div
+  initial={{ opacity: 0, scale: 0.8 }}
+  animate={{ opacity: 1, scale: 1 }}
+  transition={{ 
+    duration: 1.2, 
+    ease: "easeOut",
+    delay: 0.3 
+  }}
+  className="relative"
+>
+  <img 
+    src="[tu-imagen]" 
+    alt="Asesoramiento Real"
+    className="w-full h-auto rounded-2xl shadow-2xl"
+  />
+</motion.div>
+Especificaciones de la animación:
+
+Estado inicial: opacity: 0 (invisible), scale: 0.8 (80% del tamaño)
+Estado final: opacity: 1 (visible), scale: 1 (100% del tamaño)
+Duración: 1.2 segundos
+Delay: 0.3 segundos (para que el texto aparezca primero)
+Ease: easeOut (suave al final)
+
+Criterios de aceptación (Definition of Done):
+Layout:
+
+✅ En desktop (>1024px): Dos columnas 50/50
+✅ Título "Asesoramiento Real" está en la columna IZQUIERDA
+✅ Imagen está en la columna DERECHA
+✅ Descripción está DEBAJO del título en la misma columna izquierda
+✅ En mobile (<1024px): Stack vertical (título arriba, imagen abajo)
+
+Animación:
+
+✅ La imagen aparece con fade-in (0 → 1 opacity)
+✅ La imagen crece sutilmente (80% → 100% scale)
+✅ La animación se ejecuta UNA SOLA VEZ al cargar la página
+✅ La animación es suave y profesional (no abrupta)
+
+Tipografía:
+
+✅ Título: text-6xl o text-7xl, fuente bold, color oscuro
+✅ El salto de línea "Asesoramiento / Real" está implementado con <br />
+✅ Descripción: text-xl, color gris medio, legible
+
+
+CHECKLIST FINAL ANTES DE ENTREGAR:
+
+ El botón X del carrito está separado del producto (no hay overlap)
+ Los fondos con blobs son visibles en inicio y "sobre nosotros"
+ Los blobs usan la paleta rojo-blanco-azul
+ El contenido está en z-10 y los blobs en z-0
+ El hero de "Sobre el Negocio" tiene el layout 50/50 (texto izq, imagen der)
+ El título dice "Asesoramiento Real" con salto de línea
+ La animación de la imagen funciona correctamente
+ Todo es responsive (mobile + desktop)

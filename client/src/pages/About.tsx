@@ -49,70 +49,59 @@ const FAQS = [
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-white font-sans selection:bg-primary/20 overflow-hidden">
+    <div className="min-h-screen font-sans selection:bg-primary/20 overflow-hidden relative" style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}>
       <Navbar />
       
-      {/* Decorative Blobs */}
-      <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/40 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-red-50/40 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/3" />
-        <div className="absolute top-1/3 left-1/4 w-[300px] h-[300px] bg-blue-50/30 rounded-full blur-[80px]" />
-        <div className="absolute bottom-1/3 right-1/4 w-[400px] h-[400px] bg-red-50/30 rounded-full blur-[90px]" />
-      </div>
+      {/* CAPA 2 - Blobs Decorativos */}
+      {/* Blob Rojo (Top-Left) */}
+      <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-red-500/20 blur-3xl rounded-full z-0 pointer-events-none" />
 
-      {/* 1) Intro + Animation Section */}
-      <section className="pt-32 pb-20 relative">
-        <div className="container mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
-          
-          {/* Left: Text */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6 relative z-10"
-          >
-            <h1 className="text-3xl md:text-4xl font-display font-black italic text-gray-900 leading-tight uppercase">
-              ASESORAMIENTO <br/>
-              <span className="text-primary">REAL</span>
-            </h1>
-            <div className="w-20 h-1 bg-primary rounded-full" />
-            <p className="text-gray-600 text-sm md:text-base font-light leading-relaxed max-w-lg">
-              Especialistas en neumáticos para motos de 300cc en adelante. 
-              Priorizamos tu seguridad con asesoramiento experto según tu uso, 
-              estilo de conducción y envíos rápidos a todo el país.
-            </p>
-          </motion.div>
+      {/* Blob Azul (Bottom-Right) */}
+      <div className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 w-[500px] h-[500px] bg-blue-500/15 blur-3xl rounded-full z-0 pointer-events-none" />
 
-          {/* Right: Layered Animation */}
-          <div className="relative h-[400px] md:h-[500px] flex items-center justify-center">
+      {/* Blob Blanco-Azul (Center) */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-white/40 to-blue-400/10 blur-2xl rounded-full z-0 pointer-events-none" />
+
+      {/* 1) Intro + Animation Section (REPLICA EXACTA) */}
+      <section className="relative min-h-screen flex items-center overflow-hidden">
+        <div className="relative z-10 container mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             
-            {/* Layer 0: Blue Radial Gradient (Appears first) */}
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 0.6, scale: 1 }}
-              transition={{ duration: 1.5, ease: "easeOut" }}
-              className="absolute w-[80%] h-[80%] bg-accent/20 rounded-full blur-3xl z-0"
-            />
-
-            <div className="relative w-full h-full flex items-center justify-center">
-               {/* Layer 1: Store Full Composite (Fades in to reveal bikes/wheels) - NO BASE IMAGE */}
-               <motion.img 
-                 src="/assets/store-new-hero.png" 
-                 alt="Big Bang Storefront Complete" 
-                 initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
-                 animate={{ opacity: 1, clipPath: "inset(0 0 0 0)" }}
-                 transition={{ duration: 2, delay: 0.5, ease: "easeInOut" }}
-                 className="absolute w-full h-full object-contain z-20"
-               />
-               
-               {/* Subtle floating particles/elements could go here if separate assets existed */}
+            {/* COLUMNA IZQUIERDA (Texto) */}
+            <div className="space-y-6">
+              <h1 className="text-6xl lg:text-7xl font-bold text-gray-900 leading-tight">
+                Asesoramiento<br />Real
+              </h1>
+              <p className="text-xl text-gray-600 max-w-lg leading-relaxed">
+                Especialistas en neumáticos para motos de 300cc en adelante. 
+                Priorizamos tu seguridad con asesoramiento experto según tu uso, 
+                estilo de conducción y envíos rápidos a todo el país.
+              </p>
             </div>
+
+            {/* COLUMNA DERECHA (Imagen con animación) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ 
+                duration: 1.2, 
+                ease: "easeOut",
+                delay: 0.3 
+              }}
+              className="relative"
+            >
+              <img 
+                src="/assets/about-hero-ref.jpg" 
+                alt="Asesoramiento Real"
+                className="w-full h-auto rounded-2xl shadow-2xl"
+              />
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* 2) Our History (Inverted Layout) */}
-      <section className="py-24 bg-white/50 backdrop-blur-sm relative">
+      <section className="py-24 bg-white/50 backdrop-blur-sm relative z-10">
         {/* Decorative Blob for History Section */}
         <div className="absolute top-1/4 right-0 w-[400px] h-[400px] bg-blue-100/30 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 pointer-events-none -z-10" />
 
@@ -159,10 +148,7 @@ export default function About() {
       </section>
 
       {/* 3) Differentials */}
-      <section className="py-24 relative">
-        {/* Decorative Blob for Differentials Section */}
-        <div className="absolute bottom-0 left-10 w-[300px] h-[300px] bg-red-50/40 rounded-full blur-[80px] pointer-events-none -z-10" />
-
+      <section className="py-24 relative z-10">
         <div className="container mx-auto px-4">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -197,10 +183,7 @@ export default function About() {
       </section>
 
       {/* 4) FAQ Section */}
-      <section className="py-24 bg-gray-50/50 relative">
-        {/* Decorative Blob for FAQ Section */}
-        <div className="absolute top-0 left-1/2 w-[500px] h-[500px] bg-blue-50/40 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 pointer-events-none -z-10" />
-        
+      <section className="py-24 bg-gray-50/50 relative z-10">
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center mb-16 space-y-2">
             <h2 className="text-primary font-bold tracking-widest uppercase text-xs md:text-sm">Dudas Frecuentes</h2>
