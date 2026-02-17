@@ -28,17 +28,30 @@ export function Navbar() {
 
   const NavItems = () => (
     <>
-      <button onClick={() => { setIsOpen(false); location === "/" ? window.scrollTo({top: 0, behavior: 'smooth'}) : setLocation("/"); }} className="hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide">Inicio</button>
+      <button 
+        onClick={() => { 
+          setIsOpen(false); 
+          if (location !== "/") {
+            setLocation("/");
+            setTimeout(() => window.scrollTo({top: 0, behavior: 'smooth'}), 100);
+          } else {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+          }
+        }} 
+        className="hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide"
+      >
+        Inicio
+      </button>
       <button onClick={() => scrollTo('catalogo')} className="hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide">Catálogo</button>
       <button onClick={() => scrollTo('categorias')} className="hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide">Productos extra</button>
       <Link href="/sobre-nosotros">
-        <button onClick={() => setIsOpen(false)} className={`hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide ${location === '/sobre-nosotros' ? 'text-primary font-bold' : ''}`}>Sobre el negocio</button>
+        <button onClick={() => { setIsOpen(false); window.scrollTo({top: 0, behavior: 'smooth'}); }} className={`hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide ${location === '/sobre-nosotros' ? 'text-primary font-bold' : ''}`}>Sobre el negocio</button>
       </Link>
       <Link href="/testimonios">
-        <button onClick={() => setIsOpen(false)} className={`hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide ${location === '/testimonios' ? 'text-primary font-bold' : ''}`}>Testimonios</button>
+        <button onClick={() => { setIsOpen(false); window.scrollTo({top: 0, behavior: 'smooth'}); }} className={`hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide ${location === '/testimonios' ? 'text-primary font-bold' : ''}`}>Testimonios</button>
       </Link>
       <Link href="/sobre-nosotros?section=faq">
-        <button onClick={() => { setIsOpen(false); if(location === '/sobre-nosotros') document.getElementById('faq')?.scrollIntoView({behavior: 'smooth'}) }} className="hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide">Preguntas Frecuentes</button>
+        <button onClick={() => { setIsOpen(false); if(location === '/sobre-nosotros') { document.getElementById('faq')?.scrollIntoView({behavior: 'smooth'}) } else { setTimeout(() => document.getElementById('faq')?.scrollIntoView({behavior: 'smooth'}), 100); } }} className="hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide">Preguntas Frecuentes</button>
       </Link>
     </>
   );

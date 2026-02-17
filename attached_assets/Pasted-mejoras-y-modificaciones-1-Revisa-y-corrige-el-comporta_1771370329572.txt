@@ -1,0 +1,51 @@
+mejoras y modificaciones:
+1)Revisa y corrige el comportamiento de todos los links internos de la web, especialmente los de la navbar. Cada link debe llevar exactamente al inicio de su sección correspondiente, alineando el título de la sección en la parte superior del viewport, no en una posición intermedia.
+Actualmente, al hacer clic en links como “Testimonios”, la página no posiciona correctamente el inicio de la sección y aparece más abajo, como si mantuviera el scroll anterior. Esto indica un problema en el sistema de scroll o en el offset de los anchors.
+Solución requerida:
+Asegúrate de que cada link navegue correctamente a su sección usando anchors o IDs correctos.
+El scroll debe reiniciarse correctamente y posicionar el inicio de la sección en la parte superior.
+No debe conservar la posición de scroll anterior.
+Revisa todas las secciones, no solo una, y corrige el comportamiento de forma global.
+2) Despues en el apartado de "testimonios" vamos a mejorar un poco algunas cosas lo primero que cada card que representa una reseña debe salir de atrás de la Card un sutil degradado azul sutil pero notorio. Además en la primera sección donde está el título y la introducción deben aparecer dos ruedas una izquierda y otra a la derecha como decoración para el diseño. Además quiero que las reseñas tengan un efecto hover que cuando pase el cursor se detenga el Carrusel. Y por último ymás importante vas a tener que corregir todas las reseñas ya que la reseña que pusiste en la página no es la misma reseña que está en Google Maps entonces supongo que no tenés acceso a ver qué dice la reseña por lo tanto yo te voy a pasar el nombre y lo que dijo en la reseña las estrellas no porque todas estas reseñas que te mandé todos pusieron cinco estrellas Lo que sí te voy a pedir si puedes hacer es poner la foto de perfil del usuario si tienes acceso a poder verlo si no tenés acceso no intentes inventar una foto de perfil simplemente déjalo con la inicial bueno paso a pasarte todas las reseñas:
+1. https://maps.app.goo.gl/VTLBBDRkEwxYBjHU8
+gastón fernández 
+acavo de comprar unas cubiertas para la moto me recomendó y compré  La atención exelente y buenos precios en  cubiertas 👍 
+2. https://maps.app.goo.gl/kitTdqmyR4M4GeYeA
+juan carlos lopez amaya
+ Muy buena atención personalizada no contaba con la cubierta que pretendía en el local si en depósito y me fue enviada al día siguiente al interior por encomienda 
+3. https://maps.app.goo.gl/GSJ4b6Uaxnn7MYNfA
+Alvaro Jordan
+ Muy buenos productos exelente atención y la verdad el local está arreglado con un estilo muy particular muy acorde al producto que vende 
+4. https://maps.app.goo.gl/Bzb5VffeThkCfSJY6
+Tu Maleta Sensual 
+Excelente atención, gran variedad de cubiertas Dunlop para motos, buen asesoramiento. Además cuenta con la línea de productos K&N. Muy buenos precios. 
+5. https://maps.app.goo.gl/YxSi8tE5j8TbGQfw8
+Mauricio Páramos 
+Excelente asesoramiento en neumáticos y lubricantes   para motos. Neumaticos "frescos" recien fabricados y muy buenos precios. Muy conforme con mi compra. 
+6. https://maps.app.goo.gl/qZ73bfbKtBLoWnPdA
+Alejandro Martínez 
+Un lugar atendido por su dueño y con una atención personalizada y excelente, nivel técnico sobre sus productos en especial por su cubiertas Dunlop japonesas 
+7. https://maps.app.goo.gl/z9Sf7tpp4mVnuSCz7
+Sebastián Sierra Meyer
+ Muy buen lugar para comprar neumaticos de motos de todo tipo, relacion calidad precio muy buena, atencion muy amable. 
+8. https://maps.app.goo.gl/DVN1z4hpo3wRm1qN9
+GCH 
+Muy buena atención y asesoramiento, excelentes productos para el cuidado de la moto. Seguro que vuelvo, se ganaron un cliente. 
+9. https://maps.app.goo.gl/fbfVZksBHR3uLLJF8
+Martín Racinet 
+Excelente la atención y la variedad de cubiertas dunlop. Gracias por todo 
+10. https://maps.app.goo.gl/FYN6tF3DPKoP8eaD9
+Juan Vergara 
+Impecable atención precios y calidad recomiendo 100%
+3)Realiza los siguientes ajustes técnicos y responsive en todas las resoluciones (PC y celular):
+Elimina completamente el espacio en blanco sobrante al final de la sección “Inicio” y al final de la primera sección de “Sobre el negocio”. No debe quedar padding ni margin inferior extra. Las secciones deben terminar exactamente donde termina su contenido.
+En celular, reduce el tamaño de los títulos en:
+la sección “Testimonios”
+la primera sección de “Sobre el negocio”
+ Reduce aproximadamente un 20–30% el font-size para mejorar la legibilidad y evitar que ocupen demasiado espacio vertical.
+Reduce el tamaño del texto de las descripciones en:
+la sección “Testimonios”
+la primera sección de “Sobre el negocio”
+ Reduce el font-size aproximadamente un 15–25%, manteniendo buena legibilidad pero mejor proporción visual.
+Agranda la imagen de la primera sección de “Sobre el negocio” en PC y celular.
+ La imagen debe ocupar más espacio visual, aumentando su tamaño aproximadamente un 20–30%, reduciendo márgenes innecesarios y dándole más protagonismo dentro del layout.

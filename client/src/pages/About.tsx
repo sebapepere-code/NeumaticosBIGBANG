@@ -67,16 +67,16 @@ export default function About() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-white/40 to-blue-400/10 blur-2xl rounded-full z-0 pointer-events-none" />
 
       {/* 1) Intro + Animation Section (REPLICA EXACTA) */}
-      <section className="relative min-h-screen flex items-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center overflow-hidden pb-0 mb-0">
         <div className="relative z-10 container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             
             {/* COLUMNA IZQUIERDA (Texto) */}
             <div className="space-y-6">
-              <h1 className="text-6xl lg:text-7xl font-bold text-gray-900 leading-tight">
+              <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight">
                 Asesoramiento<br />Real
               </h1>
-              <p className="text-xl text-gray-600 max-w-lg leading-relaxed">
+              <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-lg leading-relaxed">
                 Especialistas en neumáticos para motos de 300cc en adelante. 
                 Priorizamos tu seguridad con asesoramiento experto según tu uso, 
                 estilo de conducción y envíos rápidos a todo el país.
@@ -92,12 +92,12 @@ export default function About() {
                 ease: "easeOut",
                 delay: 0.3 
               }}
-              className="relative"
+              className="relative w-full flex justify-center"
             >
               <img 
                 src="/assets/store-new-hero-v2.png" 
                 alt="Asesoramiento Real"
-                className="w-full h-auto drop-shadow-2xl"
+                className="w-[120%] max-w-none md:w-full md:max-w-full h-auto drop-shadow-2xl translate-x-4 md:translate-x-0"
               />
             </motion.div>
           </div>
