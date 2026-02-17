@@ -34,6 +34,12 @@ export function Navbar() {
       <Link href="/sobre-nosotros">
         <button onClick={() => setIsOpen(false)} className={`hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide ${location === '/sobre-nosotros' ? 'text-primary font-bold' : ''}`}>Sobre el negocio</button>
       </Link>
+      <Link href="/testimonios">
+        <button onClick={() => setIsOpen(false)} className={`hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide ${location === '/testimonios' ? 'text-primary font-bold' : ''}`}>Testimonios</button>
+      </Link>
+      <Link href="/sobre-nosotros?section=faq">
+        <button onClick={() => { setIsOpen(false); if(location === '/sobre-nosotros') document.getElementById('faq')?.scrollIntoView({behavior: 'smooth'}) }} className="hover:text-primary transition-colors cursor-pointer text-left uppercase font-medium tracking-wide">Preguntas Frecuentes</button>
+      </Link>
     </>
   );
 

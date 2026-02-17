@@ -5,7 +5,7 @@ import { Categories } from "@/components/Categories";
 
 export default function Home() {
   return (
-    <div className="min-h-screen font-sans selection:bg-primary/20 relative" style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}>
+    <div className="min-h-screen font-sans selection:bg-primary/20 relative overflow-x-hidden" style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}>
       {/* CAPA 2 - Blobs Decorativos */}
       {/* Blob Rojo (Top-Left) */}
       <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-red-500/20 blur-3xl rounded-full z-0 pointer-events-none" />

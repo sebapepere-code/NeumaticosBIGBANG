@@ -1,0 +1,27 @@
+mejoras y modificaciones:
+1) de alguna manera agrandaste en la compu la parte derecha de la web y es como que se puede ir no solo verticalmente sino también ver horizontalmente y cuando te vas a la derecha se ve todo blanco y eso queda obviamente bastante mal Así que arregla eso
+2) después en la nav bar agrega un nuevo link hacia las preguntas frecuentes del negocio y ahí en las preguntas frecuentes del negocio agrega las siguientes dos preguntas:
+1. ¿Cómo sé si el neumático es compatible con mi moto?
+En nuestra web podés usar los filtros para encontrar el neumático exacto que necesitás. Podés seleccionar la medida, la marca y el tipo de uso (ruta, ciudad o mixto).
+ La medida del neumático se encuentra escrita en el costado del neumático actual de tu moto (por ejemplo: 120/70-17). Simplemente ingresá esa medida en el filtro y verás todas las opciones compatibles.
+2. ¿Cómo funciona el proceso de compra?
+Solo tenés que elegir el neumático compatible usando los filtros, entrar al producto y hacer clic en Comprar. Luego completás tus datos y el pago.
+ Una vez confirmada la compra, nosotros nos encargamos que el neumatico te llegue desde ese mismo dia hasta 2 dias habiles como maximo.
+y modifica una de las preguntas:
+¿Ofrecen instalación o asesoría post-venta?  por ¿Ofrecen instalación? y de manera profesional deci que no ofrecemos instalacion 
+3) vamos a agregar una sección de testimonios la cual debe ser otra página aparte para poder ver todas las reseñas positivas tenés que poner lo que dice cada reseña de las que te mandé el link y también se debe poder ingresar con el linck directo a ver la reseña en google maps (los link que te mande). Y en esta misma sección a lo último después de poner una introducción y diez testimonios que te voy a enviar:
+1. https://maps.app.goo.gl/VTLBBDRkEwxYBjHU8
+2. https://maps.app.goo.gl/kitTdqmyR4M4GeYeA
+3. https://maps.app.goo.gl/GSJ4b6Uaxnn7MYNfA
+4. https://maps.app.goo.gl/Bzb5VffeThkCfSJY6
+5. https://maps.app.goo.gl/YxSi8tE5j8TbGQfw8
+6. https://maps.app.goo.gl/qZ73bfbKtBLoWnPdA
+7. https://maps.app.goo.gl/z9Sf7tpp4mVnuSCz7
+8. https://maps.app.goo.gl/DVN1z4hpo3wRm1qN9
+9. https://maps.app.goo.gl/fbfVZksBHR3uLLJF8
+10. https://maps.app.goo.gl/FYN6tF3DPKoP8eaD9
+Este apartado debe tener un diseño muy llamativo con una intrduccion que diga; 
+titulo: Lo que dicen nuestros clientes 
+breve intruccion; La confianza se construye con resultados reales. Cada cliente recibe asesoramiento personalizado, atención dedicada y acceso a marcas de máxima calidad. Estas experiencias reflejan nuestro compromiso con la seguridad, el rendimiento y un servicio que marca la diferencia. 
+y despues aparecen todos los testimonios deben estar distribuidos como dos Carruseles uno arriba y otro abajo y deben haber cinco testimonios en cada Carrusel con el nombre de la persona las estrellas que le puso y la reseña que dejó o sea lo que dijo en la reseña.
+4) por ultimo remplaza la imagen de el apartado sobre el negocio en la primera sección por la primera imagen que te mandé. Y mejora la seccion dos de la historia del negocio quiero que el diseño sea mas llamativo agregar degradados rojos y Azules con desenfoque.

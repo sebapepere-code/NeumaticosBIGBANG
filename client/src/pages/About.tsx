@@ -30,6 +30,14 @@ const DIFFERENTIALS = [
 
 const FAQS = [
   {
+    q: "¿Cómo sé si el neumático es compatible con mi moto?",
+    a: "En nuestra web podés usar los filtros para encontrar el neumático exacto que necesitás. Podés seleccionar la medida, la marca y el tipo de uso (ruta, ciudad o mixto). La medida del neumático se encuentra escrita en el costado del neumático actual de tu moto (por ejemplo: 120/70-17). Simplemente ingresá esa medida en el filtro y verás todas las opciones compatibles."
+  },
+  {
+    q: "¿Cómo funciona el proceso de compra?",
+    a: "Solo tenés que elegir el neumático compatible usando los filtros, entrar al producto y hacer clic en Comprar. Luego completás tus datos y el pago. Una vez confirmada la compra, nosotros nos encargamos que el neumatico te llegue desde ese mismo dia hasta 2 dias habiles como maximo."
+  },
+  {
     q: "¿Cuándo debo cambiar los neumáticos de mi moto?",
     a: "Debes cambiarlos cuando la profundidad del dibujo sea inferior a 1.6mm, si notas grietas en los laterales, o si el neumático tiene más de 5 años de fabricación. La seguridad es lo primero."
   },
@@ -38,18 +46,14 @@ const FAQS = [
     a: "Los deportivos priorizan el agarre y la temperatura rápida para curvas, sacrificando duración. Los touring están diseñados para largos recorridos, ofreciendo mayor kilometraje y mejor evacuación de agua."
   },
   {
-    q: "¿Cómo elijo el tamaño correcto de neumático?",
-    a: "Siempre recomendamos seguir las especificaciones del fabricante de tu moto. Puedes encontrar esta información en el manual o en el flanco de tu neumático actual (ej. 120/70-17)."
-  },
-  {
-    q: "¿Ofrecen instalación o asesoría post-venta?",
-    a: "Absolutamente. Brindamos asesoría personalizada para asegurar que elijas el neumático ideal y te acompañamos con recomendaciones de presión y mantenimiento para maximizar su vida útil."
+    q: "¿Ofrecen instalación?",
+    a: "No realizamos instalaciones. Somos especialistas en la venta y asesoramiento de neumáticos, enfocándonos en brindarte el mejor producto al mejor precio y enviártelo donde lo necesites. Recomendamos realizar la instalación en un taller especializado de confianza."
   }
 ];
 
 export default function About() {
   return (
-    <div className="min-h-screen font-sans selection:bg-primary/20 overflow-hidden relative" style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}>
+    <div className="min-h-screen font-sans selection:bg-primary/20 overflow-x-hidden relative" style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}>
       <Navbar />
       
       {/* CAPA 2 - Blobs Decorativos */}
@@ -91,9 +95,9 @@ export default function About() {
               className="relative"
             >
               <img 
-                src="/assets/about-hero-ref.jpg" 
+                src="/assets/store-new-hero-v2.png" 
                 alt="Asesoramiento Real"
-                className="w-full h-auto rounded-2xl shadow-2xl"
+                className="w-full h-auto drop-shadow-2xl"
               />
             </motion.div>
           </div>
@@ -132,6 +136,10 @@ export default function About() {
             viewport={{ once: true }}
             className="order-2 relative"
           >
+            {/* Background Gradients for Visual Appeal */}
+            <div className="absolute -top-10 -left-10 w-40 h-40 bg-blue-500/20 rounded-full blur-3xl -z-10" />
+            <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-red-500/20 rounded-full blur-3xl -z-10" />
+
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-100 group h-[400px]">
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10" />
               <img 
@@ -183,7 +191,7 @@ export default function About() {
       </section>
 
       {/* 4) FAQ Section */}
-      <section className="py-24 bg-gray-50/50 relative z-10">
+      <section id="faq" className="py-24 bg-gray-50/50 relative z-10">
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center mb-16 space-y-2">
             <h2 className="text-primary font-bold tracking-widest uppercase text-xs md:text-sm">Dudas Frecuentes</h2>
