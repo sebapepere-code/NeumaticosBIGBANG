@@ -59,10 +59,10 @@ export default function About() {
       {/* 1) Intro + Animation Section (REPLICA EXACTA) */}
       <section className="relative min-h-screen flex items-center overflow-hidden pb-0 mb-0">
         <div className="relative z-10 container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             
-            {/* COLUMNA IZQUIERDA (Texto) */}
-            <div className="space-y-6">
+            {/* COLUMNA IZQUIERDA (Texto + Indicadores en Desktop) */}
+            <div className="space-y-6 flex flex-col order-1 lg:order-1">
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight">
                 Asesoramiento Real
               </h1>
@@ -72,8 +72,8 @@ export default function About() {
                 estilo de conducción y envíos rápidos a todo el país.
               </p>
 
-              {/* TRUST INDICATORS */}
-              <div className="grid grid-cols-3 gap-2 md:gap-4 pt-4">
+              {/* TRUST INDICATORS - DESKTOP ONLY */}
+              <div className="hidden lg:grid grid-cols-3 gap-4 pt-4">
                 <motion.div 
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -81,7 +81,7 @@ export default function About() {
                   transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
                   className="flex flex-col"
                 >
-                  <span className="text-primary font-black text-xl md:text-3xl">+6</span>
+                  <span className="text-primary font-black text-3xl">+6</span>
                   <span className="text-xs text-gray-500 font-medium mt-1 leading-tight">años de experiencia</span>
                 </motion.div>
 
@@ -92,7 +92,7 @@ export default function About() {
                   transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
                   className="flex flex-col"
                 >
-                  <span className="text-primary font-black text-xl md:text-3xl">Marcas top</span>
+                  <span className="text-primary font-black text-3xl">Marcas top</span>
                   <span className="text-xs text-gray-500 font-medium mt-1 leading-tight">Dunlop, Mitas y más</span>
                 </motion.div>
 
@@ -103,7 +103,7 @@ export default function About() {
                   transition={{ duration: 0.6, ease: "easeOut", delay: 0.6 }}
                   className="flex flex-col"
                 >
-                  <span className="text-primary font-black text-xl md:text-3xl">Asesoramiento</span>
+                  <span className="text-primary font-black text-3xl">Asesoramiento</span>
                   <span className="text-xs text-gray-500 font-medium mt-1 leading-tight">Personalizado según tu moto</span>
                 </motion.div>
               </div>
@@ -118,14 +118,52 @@ export default function About() {
                 ease: "easeOut",
                 delay: 0.3 
               }}
-              className="relative w-full flex justify-center lg:justify-end"
+              className="relative w-full flex justify-center lg:justify-end order-2 lg:order-2"
             >
               <img 
                 src="/assets/store-new-hero-v2.png" 
                 alt="Asesoramiento Real"
                 className="w-full h-auto drop-shadow-2xl translate-x-0"
+                loading="eager"
               />
             </motion.div>
+
+            {/* TRUST INDICATORS - MOBILE ONLY (Reordered to be below image) */}
+            <div className="lg:hidden order-3 grid grid-cols-3 gap-2 pt-0 w-full">
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="flex flex-col text-center items-center"
+              >
+                <span className="text-primary font-black text-lg md:text-xl leading-none">+6</span>
+                <span className="text-[10px] text-gray-500 font-medium mt-1 leading-tight max-w-[80px]">años de experiencia</span>
+              </motion.div>
+
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="flex flex-col text-center items-center"
+              >
+                <span className="text-primary font-black text-lg md:text-xl leading-none">Marcas top</span>
+                <span className="text-[10px] text-gray-500 font-medium mt-1 leading-tight max-w-[80px]">Dunlop, Mitas y más</span>
+              </motion.div>
+
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                className="flex flex-col text-center items-center"
+              >
+                <span className="text-primary font-black text-lg md:text-xl leading-none">Asesoramiento</span>
+                <span className="text-[10px] text-gray-500 font-medium mt-1 leading-tight max-w-[80px]">Personalizado según tu moto</span>
+              </motion.div>
+            </div>
+
           </div>
         </div>
       </section>
