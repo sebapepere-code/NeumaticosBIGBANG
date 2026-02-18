@@ -64,7 +64,7 @@ export default function About() {
             {/* COLUMNA IZQUIERDA (Texto) */}
             <div className="space-y-6">
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight">
-                Asesoramiento<br />Real
+                Asesoramiento Real
               </h1>
               <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-lg leading-relaxed">
                 Especialistas en neumáticos para motos de 300cc en adelante. 
@@ -81,7 +81,7 @@ export default function About() {
                   transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
                   className="flex flex-col"
                 >
-                  <span className="text-primary font-black text-2xl md:text-3xl">+6</span>
+                  <span className="text-primary font-black text-xl md:text-3xl">+6</span>
                   <span className="text-xs text-gray-500 font-medium mt-1 leading-tight">años de experiencia</span>
                 </motion.div>
 
@@ -92,7 +92,7 @@ export default function About() {
                   transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
                   className="flex flex-col"
                 >
-                  <span className="text-primary font-black text-2xl md:text-3xl">Marcas top</span>
+                  <span className="text-primary font-black text-xl md:text-3xl">Marcas top</span>
                   <span className="text-xs text-gray-500 font-medium mt-1 leading-tight">Dunlop, Mitas y más</span>
                 </motion.div>
 
@@ -103,7 +103,7 @@ export default function About() {
                   transition={{ duration: 0.6, ease: "easeOut", delay: 0.6 }}
                   className="flex flex-col"
                 >
-                  <span className="text-primary font-black text-2xl md:text-3xl">Asesoramiento</span>
+                  <span className="text-primary font-black text-xl md:text-3xl">Asesoramiento</span>
                   <span className="text-xs text-gray-500 font-medium mt-1 leading-tight">Personalizado según tu moto</span>
                 </motion.div>
               </div>
@@ -118,12 +118,12 @@ export default function About() {
                 ease: "easeOut",
                 delay: 0.3 
               }}
-              className="relative w-full flex justify-center md:justify-end"
+              className="relative w-full flex justify-center lg:justify-end"
             >
               <img 
                 src="/assets/store-new-hero-v2.png" 
                 alt="Asesoramiento Real"
-                className="w-[120%] max-w-none md:w-full md:max-w-full h-auto drop-shadow-2xl translate-x-[-15%] md:translate-x-0"
+                className="w-full h-auto drop-shadow-2xl translate-x-0"
               />
             </motion.div>
           </div>

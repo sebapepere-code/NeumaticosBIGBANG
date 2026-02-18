@@ -70,14 +70,14 @@ const TESTIMONIALS_BOTTOM = [
   }
 ];
 
-const TestimonialCard = ({ item, onInteraction }: { item: typeof TESTIMONIALS_TOP[0], onInteraction: () => void }) => (
+const TestimonialCard = ({ item, onInteraction, isPaused }: { item: typeof TESTIMONIALS_TOP[0], onInteraction: () => void, isPaused: boolean }) => (
   <div 
     onClick={onInteraction}
     className="block w-[300px] md:w-[350px] shrink-0 mx-3 md:mx-4 h-full group cursor-pointer relative"
   >
     <div className="relative bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-full hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden">
-      {/* Subtle blue gradient behind card */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" />
+      {/* Subtle blue gradient behind card - Opacity controlled by hover (desktop) or pause state (mobile/toggle) */}
+      <div className={`absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent transition-opacity duration-500 z-0 ${isPaused ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`} />
       
       {/* Google Maps Icon - Top Right - ONLY clickable element that links out */}
       <a 
@@ -112,6 +112,11 @@ const TestimonialCard = ({ item, onInteraction }: { item: typeof TESTIMONIALS_TO
 
 export default function Testimonials() {
   const [isPaused, setIsPaused] = useState(false);
+
+  // Toggle pause on interaction
+  const handleInteraction = () => {
+    setIsPaused(prev => !prev);
+  };
 
   return (
     <div className="min-h-screen font-sans selection:bg-primary/20 overflow-hidden relative">
@@ -151,7 +156,7 @@ export default function Testimonials() {
                 <Star className="w-4 h-4 fill-current" />
                 <Star className="w-4 h-4 fill-current" />
               </div>
-              <span>4.9 promedio • Basado en clientes reales</span>
+              <span className="text-xs md:text-sm whitespace-nowrap">4.9 promedio • Basado en clientes reales</span>
             </div>
 
             <h1 className="text-3xl md:text-5xl font-display font-black italic text-gray-900 leading-tight mb-6">
@@ -167,6 +172,9 @@ export default function Testimonials() {
         {/* Carousel Top - Left to Right */}
         <div 
           className="mb-8 md:mb-12 relative w-full overflow-hidden touch-pan-y"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onClick={() => isPaused && setIsPaused(false)}
         >
           <div 
             className="flex w-max animate-scroll-left will-change-transform"
@@ -176,7 +184,8 @@ export default function Testimonials() {
               <TestimonialCard 
                 key={`top-${idx}`} 
                 item={item} 
-                onInteraction={() => setIsPaused(true)}
+                onInteraction={() => handleInteraction()}
+                isPaused={isPaused}
               />
             ))}
           </div>
@@ -185,6 +194,9 @@ export default function Testimonials() {
         {/* Carousel Bottom - Right to Left */}
         <div 
           className="relative w-full overflow-hidden touch-pan-y"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onClick={() => isPaused && setIsPaused(false)}
         >
           <div 
             className="flex w-max animate-scroll-right will-change-transform"
@@ -194,15 +206,16 @@ export default function Testimonials() {
               <TestimonialCard 
                 key={`bottom-${idx}`} 
                 item={item} 
-                onInteraction={() => setIsPaused(true)}
+                onInteraction={() => handleInteraction()}
+                isPaused={isPaused}
               />
             ))}
           </div>
         </div>
         
         {isPaused && (
-          <div className="text-center mt-8 text-xs text-gray-400 animate-pulse">
-            (Desliza o toca fuera para reanudar)
+          <div className="text-center mt-8 text-xs text-gray-400 animate-pulse md:hidden">
+            (Toca para reanudar)
           </div>
         )}
       </section>
