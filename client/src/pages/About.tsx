@@ -129,30 +129,30 @@ export default function About() {
             </motion.div>
 
             {/* TRUST INDICATORS - MOBILE ONLY (Reordered to be below image) */}
-            <div className="lg:hidden order-3 flex justify-between pt-0 w-full px-4">
-              <motion.div 
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="flex flex-col text-center items-center"
-              >
-                <span className="text-primary font-black text-lg md:text-xl leading-none">+6</span>
-                <span className="text-[10px] text-gray-500 font-medium mt-1 leading-tight max-w-[70px]">años de experiencia</span>
-              </motion.div>
+            <div className="lg:hidden order-3 flex justify-between items-start pt-4 w-full px-4 border-t border-gray-100/50">
+              <div className="flex gap-6">
+                <motion.div 
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  className="flex flex-col text-center items-center"
+                >
+                  <span className="text-primary font-black text-lg leading-none">+6</span>
+                  <span className="text-[10px] text-gray-500 font-medium mt-1.5 leading-tight max-w-[65px]">años de experiencia</span>
+                </motion.div>
 
-              <motion.div 
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="flex flex-col text-center items-center"
-              >
-                <span className="text-primary font-black text-lg md:text-xl leading-none">Marcas top</span>
-                <span className="text-[10px] text-gray-500 font-medium mt-1 leading-tight max-w-[70px]">Dunlop, Mitas y más</span>
-              </motion.div>
-
-              <div className="w-8" /> {/* Espaciador extra entre el segundo y el tercero */}
+                <motion.div 
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  className="flex flex-col text-center items-center"
+                >
+                  <span className="text-primary font-black text-lg leading-none">Marcas top</span>
+                  <span className="text-[10px] text-gray-500 font-medium mt-1.5 leading-tight max-w-[65px]">Dunlop, Mitas y más</span>
+                </motion.div>
+              </div>
 
               <motion.div 
                 initial={{ opacity: 0, y: 10 }}
@@ -161,8 +161,8 @@ export default function About() {
                 transition={{ duration: 0.5, delay: 0.3 }}
                 className="flex flex-col text-center items-center"
               >
-                <span className="text-primary font-black text-lg md:text-xl leading-none">Asesoramiento</span>
-                <span className="text-[10px] text-gray-500 font-medium mt-1 leading-tight max-w-[80px]">Personalizado según tu moto</span>
+                <span className="text-primary font-black text-lg leading-none">Asesoramiento</span>
+                <span className="text-[10px] text-gray-500 font-medium mt-1.5 leading-tight max-w-[90px]">Personalizado según tu moto</span>
               </motion.div>
             </div>
 
