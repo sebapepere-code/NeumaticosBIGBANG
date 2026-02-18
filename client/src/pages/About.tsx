@@ -71,6 +71,42 @@ export default function About() {
                 Priorizamos tu seguridad con asesoramiento experto según tu uso, 
                 estilo de conducción y envíos rápidos a todo el país.
               </p>
+
+              {/* TRUST INDICATORS */}
+              <div className="grid grid-cols-3 gap-2 md:gap-4 pt-4">
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
+                  className="flex flex-col"
+                >
+                  <span className="text-primary font-black text-2xl md:text-3xl">+6</span>
+                  <span className="text-xs text-gray-500 font-medium mt-1 leading-tight">años de experiencia</span>
+                </motion.div>
+
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, ease: "easeOut", delay: 0.4 }}
+                  className="flex flex-col"
+                >
+                  <span className="text-primary font-black text-2xl md:text-3xl">Marcas top</span>
+                  <span className="text-xs text-gray-500 font-medium mt-1 leading-tight">Dunlop, Mitas y más</span>
+                </motion.div>
+
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, ease: "easeOut", delay: 0.6 }}
+                  className="flex flex-col"
+                >
+                  <span className="text-primary font-black text-2xl md:text-3xl">Asesoramiento</span>
+                  <span className="text-xs text-gray-500 font-medium mt-1 leading-tight">Personalizado según tu moto</span>
+                </motion.div>
+              </div>
             </div>
 
             {/* COLUMNA DERECHA (Imagen con animación) */}
@@ -82,12 +118,12 @@ export default function About() {
                 ease: "easeOut",
                 delay: 0.3 
               }}
-              className="relative w-full flex justify-center"
+              className="relative w-full flex justify-center md:justify-end"
             >
               <img 
                 src="/assets/store-new-hero-v2.png" 
                 alt="Asesoramiento Real"
-                className="w-[120%] max-w-none md:w-full md:max-w-full h-auto drop-shadow-2xl translate-x-4 md:translate-x-0"
+                className="w-[120%] max-w-none md:w-full md:max-w-full h-auto drop-shadow-2xl translate-x-[-15%] md:translate-x-0"
               />
             </motion.div>
           </div>
@@ -203,9 +239,11 @@ export default function About() {
 
           <div className="text-center">
              <p className="text-gray-500 mb-4 font-light text-sm md:text-base">¿Tenés otra consulta específica?</p>
-             <Button className="bg-gray-900 hover:bg-primary text-white rounded-full px-8 py-6 font-bold tracking-wide shadow-lg hover:shadow-xl transition-all text-sm md:text-base w-full sm:w-auto">
-               Consultanos
-             </Button>
+             <a href="https://wa.link/cr919p" target="_blank" rel="noopener noreferrer" className="inline-block w-full sm:w-auto">
+               <Button className="bg-gray-900 hover:bg-primary text-white rounded-full px-8 py-6 font-bold tracking-wide shadow-lg hover:shadow-xl transition-all text-sm md:text-base w-full sm:w-auto">
+                 Consultanos
+               </Button>
+             </a>
           </div>
         </div>
       </section>

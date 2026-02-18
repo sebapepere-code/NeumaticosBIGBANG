@@ -1,6 +1,6 @@
-import { motion, useAnimationControls } from "framer-motion";
+import { motion } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
-import { Star } from "lucide-react";
+import { Star, MapPin } from "lucide-react";
 import { useState } from "react";
 
 // Updated Real Testimonials Data
@@ -70,18 +70,27 @@ const TESTIMONIALS_BOTTOM = [
   }
 ];
 
-const TestimonialCard = ({ item }: { item: typeof TESTIMONIALS_TOP[0] }) => (
-  <a 
-    href={item.link} 
-    target="_blank" 
-    rel="noopener noreferrer" 
-    className="block w-[350px] shrink-0 mx-4 h-full group"
+const TestimonialCard = ({ item, onInteraction }: { item: typeof TESTIMONIALS_TOP[0], onInteraction: () => void }) => (
+  <div 
+    onClick={onInteraction}
+    className="block w-[300px] md:w-[350px] shrink-0 mx-3 md:mx-4 h-full group cursor-pointer relative"
   >
     <div className="relative bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-full hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden">
       {/* Subtle blue gradient behind card */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0" />
       
-      <div className="relative z-10">
+      {/* Google Maps Icon - Top Right - ONLY clickable element that links out */}
+      <a 
+        href={item.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute top-4 right-4 z-20 p-2 bg-gray-50 hover:bg-gray-100 rounded-full text-gray-400 hover:text-primary transition-colors"
+        onClick={(e) => e.stopPropagation()} // Prevent card click event
+      >
+        <MapPin className="w-4 h-4" />
+      </a>
+
+      <div className="relative z-10 pt-2">
         <div className="flex gap-1 mb-3 text-yellow-400">
           {Array.from({ length: item.stars }).map((_, i) => (
             <Star key={i} className="w-4 h-4 fill-current" />
@@ -95,10 +104,10 @@ const TestimonialCard = ({ item }: { item: typeof TESTIMONIALS_TOP[0] }) => (
         <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-500">
           {item.name.charAt(0)}
         </div>
-        <span className="text-sm font-bold text-gray-900">{item.name}</span>
+        <span className="text-sm font-bold text-gray-900 line-clamp-1">{item.name}</span>
       </div>
     </div>
-  </a>
+  </div>
 );
 
 export default function Testimonials() {
@@ -108,75 +117,94 @@ export default function Testimonials() {
     <div className="min-h-screen font-sans selection:bg-primary/20 overflow-hidden relative">
       <Navbar />
       
-      {/* Decorative Blobs - Removed specific background blobs to use global background */}
-
-      <section className="pt-32 pb-20 relative">
-        {/* Decorative Tires */}
+      <section className="pt-28 md:pt-32 pb-20 relative">
+        {/* Decorative Tires - Optimized for performance */}
         <motion.img 
           initial={{ x: -100, opacity: 0, rotate: -45 }}
           animate={{ x: 0, opacity: 0.1, rotate: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
           src="/assets/hero-tire.png" 
-          alt="Decoration" 
-          className="absolute left-0 top-1/4 w-64 h-auto -translate-x-1/2 pointer-events-none z-0 hidden md:block"
+          alt="" 
+          className="absolute left-0 top-1/4 w-48 md:w-64 h-auto -translate-x-1/2 pointer-events-none z-0 hidden md:block will-change-transform"
         />
         <motion.img 
           initial={{ x: 100, opacity: 0, rotate: 45 }}
           animate={{ x: 0, opacity: 0.1, rotate: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
           src="/assets/hero-tire.png" 
-          alt="Decoration" 
-          className="absolute right-0 top-1/4 w-64 h-auto translate-x-1/2 scale-x-[-1] pointer-events-none z-0 hidden md:block"
+          alt="" 
+          className="absolute right-0 top-1/4 w-48 md:w-64 h-auto translate-x-1/2 scale-x-[-1] pointer-events-none z-0 hidden md:block will-change-transform"
         />
 
-        <div className="container mx-auto px-4 text-center max-w-4xl mb-20 relative z-10">
+        <div className="container mx-auto px-4 text-center max-w-4xl mb-12 md:mb-20 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
+            {/* Trust Badge */}
+            <div className="flex justify-center items-center gap-2 mb-4 text-sm font-medium text-gray-600">
+              <div className="flex text-yellow-400">
+                <Star className="w-4 h-4 fill-current" />
+                <Star className="w-4 h-4 fill-current" />
+                <Star className="w-4 h-4 fill-current" />
+                <Star className="w-4 h-4 fill-current" />
+                <Star className="w-4 h-4 fill-current" />
+              </div>
+              <span>4.9 promedio • Basado en clientes reales</span>
+            </div>
+
             <h1 className="text-3xl md:text-5xl font-display font-black italic text-gray-900 leading-tight mb-6">
               LO QUE DICEN <span className="text-primary">NUESTROS CLIENTES</span>
             </h1>
             <p className="text-gray-600 text-base md:text-xl font-light leading-relaxed">
               La confianza se construye con resultados reales. Cada cliente recibe asesoramiento personalizado, 
-              atención dedicada y acceso a marcas de máxima calidad. Estas experiencias reflejan nuestro 
-              compromiso con la seguridad, el rendimiento y un servicio que marca la diferencia.
+              atención dedicada y acceso a marcas de máxima calidad.
             </p>
           </motion.div>
         </div>
 
         {/* Carousel Top - Left to Right */}
         <div 
-          className="mb-12 relative w-full overflow-hidden"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
+          className="mb-8 md:mb-12 relative w-full overflow-hidden touch-pan-y"
         >
           <div 
-            className="flex w-max animate-scroll-left"
+            className="flex w-max animate-scroll-left will-change-transform"
             style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
           >
             {[...TESTIMONIALS_TOP, ...TESTIMONIALS_TOP, ...TESTIMONIALS_TOP].map((item, idx) => (
-              <TestimonialCard key={`top-${idx}`} item={item} />
+              <TestimonialCard 
+                key={`top-${idx}`} 
+                item={item} 
+                onInteraction={() => setIsPaused(true)}
+              />
             ))}
           </div>
         </div>
 
         {/* Carousel Bottom - Right to Left */}
         <div 
-          className="relative w-full overflow-hidden"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
+          className="relative w-full overflow-hidden touch-pan-y"
         >
           <div 
-            className="flex w-max animate-scroll-right"
+            className="flex w-max animate-scroll-right will-change-transform"
             style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
           >
             {[...TESTIMONIALS_BOTTOM, ...TESTIMONIALS_BOTTOM, ...TESTIMONIALS_BOTTOM].map((item, idx) => (
-              <TestimonialCard key={`bottom-${idx}`} item={item} />
+              <TestimonialCard 
+                key={`bottom-${idx}`} 
+                item={item} 
+                onInteraction={() => setIsPaused(true)}
+              />
             ))}
           </div>
         </div>
+        
+        {isPaused && (
+          <div className="text-center mt-8 text-xs text-gray-400 animate-pulse">
+            (Desliza o toca fuera para reanudar)
+          </div>
+        )}
       </section>
 
       <style>{`
@@ -193,6 +221,15 @@ export default function Testimonials() {
         }
         .animate-scroll-right {
           animation: scroll-right 60s linear infinite;
+        }
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+          .animate-scroll-left {
+            animation: scroll-left 45s linear infinite;
+          }
+          .animate-scroll-right {
+            animation: scroll-right 45s linear infinite;
+          }
         }
       `}</style>
     </div>

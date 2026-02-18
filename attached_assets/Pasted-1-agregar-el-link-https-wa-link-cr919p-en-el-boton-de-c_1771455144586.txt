@@ -1,0 +1,38 @@
+1)agregar el link https://wa.link/cr919p  en el boton de contactanos en preguntas frecuentes
+2)Implementar el siguiente comportamiento en el carrusel de testimonios (especialmente en móvil):
+El carrusel debe tener autoplay normal.
+Agregar un ícono pequeño de Google Maps dentro de cada card, ubicado en la esquina superior derecha.
+SOLO cuando el usuario toque el ícono de Google Maps, debe abrir el enlace correspondiente en Google Maps.
+Cuando el usuario toque cualquier otra parte de la card (texto, nombre, estrellas o fondo), el carrusel debe pausarse inmediatamente.
+Ese toque NO debe abrir Google Maps.
+El carrusel debe permanecer pausado hasta que el usuario lo deslice manualmente
+3) Sección "Sobre el negocio" (primera sección):
+En móvil, mover la imagen del negocio entre un 10% y 18% hacia la izquierda para mejorar la composición visual.
+Debajo del texto principal en la primera sección ("Sobre el negocio"), agregar 3 indicadores de confianza con el siguiente diseño y animación:
+Indicador 1:
+ Texto principal (en rojo):
+ +6
+Texto secundario (debajo, en negro, más pequeño):
+ años de experiencia
+Indicador 2:
+ Texto principal (en rojo):
+ Marcas top
+Texto secundario:
+ Dunlop, Mitas y más
+Indicador 3:
+ Texto principal (en rojo):
+ Asesoramiento real
+Texto secundario:
+ Atención personalizada según tu moto
+Animación requerida:
+Animación de entrada fluida cuando la sección aparece en pantalla.
+Cada indicador debe aparecer con efecto fade-in + leve movimiento hacia arriba (translate Y suave).
+Retraso progresivo entre cada indicador (efecto escalonado).
+Duración aproximada: 0.4 a 0.7 segundos.
+Movimiento suave, moderno y profesional (ease-out).
+En móvil deben verse alineados horizontalmente o en formato limpio y equilibrado.
+4) Agregar arriba del carrusel en el apartado de testimonios:
+⭐⭐⭐⭐⭐ 4.9 promedio
+ Basado en clientes reales
+Esto aumenta confianza instantáneamente.
+5)Asegúrate de que todas las animaciones y funcionalidades estén optimizadas para máximo rendimiento. El sitio debe cargar rápido y sentirse fluido en todo momento, sin trabas, retrasos ni caídas de rendimiento, especialmente en dispositivos móviles. Usa animaciones suaves y eficientes que no afecten la velocidad de carga ni la experiencia del usuario. 
