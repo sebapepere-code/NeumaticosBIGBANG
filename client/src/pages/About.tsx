@@ -129,13 +129,13 @@ export default function About() {
             </motion.div>
 
             {/* TRUST INDICATORS - MOBILE ONLY (Reordered to be below image) */}
-            <div className="lg:hidden order-3 grid grid-cols-3 gap-1 md:gap-2 pt-0 w-full px-2">
+            <div className="lg:hidden order-3 grid grid-cols-3 gap-0 pt-0 w-full px-1">
               <motion.div 
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.1 }}
-                className="flex flex-col text-center items-center -translate-x-1"
+                className="flex flex-col text-center items-center -translate-x-2"
               >
                 <span className="text-primary font-black text-lg md:text-xl leading-none">+6</span>
                 <span className="text-[10px] text-gray-500 font-medium mt-1 leading-tight max-w-[80px]">años de experiencia</span>
@@ -146,7 +146,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="flex flex-col text-center items-center"
+                className="flex flex-col text-center items-center -translate-x-1"
               >
                 <span className="text-primary font-black text-lg md:text-xl leading-none">Marcas top</span>
                 <span className="text-[10px] text-gray-500 font-medium mt-1 leading-tight max-w-[80px]">Dunlop, Mitas y más</span>
