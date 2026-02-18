@@ -64,7 +64,7 @@ export default function About() {
             {/* COLUMNA IZQUIERDA (Texto + Indicadores en Desktop) */}
             <div className="space-y-6 flex flex-col order-1 lg:order-1">
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight">
-                Asesoramiento Real
+                Asesoramiento <span className="text-primary">Real</span>
               </h1>
               <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-lg leading-relaxed">
                 Especialistas en neumáticos para motos de 300cc en adelante. 
