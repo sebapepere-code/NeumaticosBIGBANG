@@ -105,14 +105,10 @@ export default function Testimonials() {
   const [isPaused, setIsPaused] = useState(false);
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans selection:bg-primary/20 overflow-hidden relative">
+    <div className="min-h-screen font-sans selection:bg-primary/20 overflow-hidden relative">
       <Navbar />
       
-      {/* Decorative Blobs */}
-      <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-100/40 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-red-50/40 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/3" />
-      </div>
+      {/* Decorative Blobs - Removed specific background blobs to use global background */}
 
       <section className="pt-32 pb-20 relative">
         {/* Decorative Tires */}

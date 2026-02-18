@@ -7,6 +7,7 @@ import Home from "@/pages/Home";
 import About from "@/pages/About";
 import CategoryPage from "@/pages/CategoryPage";
 import Testimonials from "@/pages/Testimonials";
+import TermsAndPrivacy from "@/pages/TermsAndPrivacy";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/sobre-nosotros" component={About} />
       <Route path="/testimonios" component={Testimonials} />
+      <Route path="/terminos-y-privacidad" component={TermsAndPrivacy} />
       {/* Route for individual categories */}
       <Route path="/baterias">
         <CategoryPage params={{ slug: 'baterias' }} />

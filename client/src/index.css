@@ -116,8 +116,26 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased text-foreground;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(0,102,255,0.10), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(255,0,0,0.10), transparent 40%),
+      #ffffff;
+    background-attachment: fixed;
+    /* Ensure no horizontal scrollbar on body */
+    overflow-x: hidden;
   }
+  
+  /* Increase gradient intensity on mobile for visibility */
+  @media (max-width: 768px) {
+    body {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0,102,255,0.15), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255,0,0,0.15), transparent 45%),
+        #ffffff;
+    }
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-display font-bold tracking-tight;
   }

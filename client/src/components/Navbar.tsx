@@ -80,9 +80,8 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon" className="hover:text-primary hidden sm:flex">
-              <Search className="w-5 h-5" />
-            </Button>
+            {/* Search removed as requested */}
+            
             <Button 
               variant="ghost" 
               size="icon" 

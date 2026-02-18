@@ -53,19 +53,9 @@ const FAQS = [
 
 export default function About() {
   return (
-    <div className="min-h-screen font-sans selection:bg-primary/20 overflow-x-hidden relative" style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f8fafc 100%)' }}>
+    <div className="min-h-screen font-sans selection:bg-primary/20 overflow-x-hidden relative">
       <Navbar />
       
-      {/* CAPA 2 - Blobs Decorativos */}
-      {/* Blob Rojo (Top-Left) */}
-      <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-red-500/20 blur-3xl rounded-full z-0 pointer-events-none" />
-
-      {/* Blob Azul (Bottom-Right) */}
-      <div className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 w-[500px] h-[500px] bg-blue-500/15 blur-3xl rounded-full z-0 pointer-events-none" />
-
-      {/* Blob Blanco-Azul (Center) */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-white/40 to-blue-400/10 blur-2xl rounded-full z-0 pointer-events-none" />
-
       {/* 1) Intro + Animation Section (REPLICA EXACTA) */}
       <section className="relative min-h-screen flex items-center overflow-hidden pb-0 mb-0">
         <div className="relative z-10 container mx-auto px-6">
@@ -213,8 +203,8 @@ export default function About() {
 
           <div className="text-center">
              <p className="text-gray-500 mb-4 font-light text-sm md:text-base">¿Tenés otra consulta específica?</p>
-             <Button className="bg-gray-900 hover:bg-primary text-white rounded-full px-8 py-6 font-bold tracking-wide shadow-lg hover:shadow-xl transition-all text-sm md:text-base">
-               Consultanos y te recomendamos el modelo ideal
+             <Button className="bg-gray-900 hover:bg-primary text-white rounded-full px-8 py-6 font-bold tracking-wide shadow-lg hover:shadow-xl transition-all text-sm md:text-base w-full sm:w-auto">
+               Consultanos
              </Button>
           </div>
         </div>

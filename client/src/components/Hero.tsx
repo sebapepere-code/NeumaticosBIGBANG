@@ -8,9 +8,9 @@ export function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-white pt-20">
-      {/* Background Graphic Element - Diagonal */}
-      <div className="absolute top-0 right-0 w-2/3 h-full bg-gray-50 -skew-x-12 translate-x-1/4 z-0" />
+    <section className="relative min-h-screen flex items-center overflow-hidden pt-20">
+      {/* Background Graphic Element - Diagonal - REMOVED to avoid double scrollbar and white space */}
+      {/* <div className="absolute top-0 right-0 w-2/3 h-full bg-gray-50 -skew-x-12 translate-x-1/4 z-0" /> */}
       
       <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center relative z-10">
         
@@ -31,7 +31,7 @@ export function Hero() {
                 initial={{ y: "100%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-                className="text-3xl md:text-4xl lg:text-5xl font-display font-black italic leading-[1.1] md:leading-[0.9] text-gray-900"
+                className="text-2xl md:text-4xl lg:text-5xl font-display font-black italic leading-[1.1] md:leading-[0.9] text-gray-900"
               >
                 NEUMÁTICOS DE CALIDAD MUNDIAL CON ENTREGA RÁPIDA EN <span className="text-accent">URUGUAY</span>
               </motion.h1>
