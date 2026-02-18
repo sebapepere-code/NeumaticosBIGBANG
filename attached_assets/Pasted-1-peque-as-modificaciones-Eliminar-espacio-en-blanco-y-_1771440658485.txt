@@ -1,0 +1,30 @@
+1)pequeñas modificaciones
+Eliminar espacio en blanco y scroll raro
+En Inicio y Sobre el negocio sigue quedando un bloque blanco vacío al final (el que se ve en la foto). Elimínalo por completo.
+En desktop aparece una barra de scroll lateral exagerada/anormal (no la normal del navegador). Quítala y dejá solo el scroll estándar.
+Ajuste de título en celular (Inicio)
+En celular, en la sección 1 de Inicio, reducí un poco el tamaño del título principal para que no se vea gigante ni corte líneas raro.
+En pantallas menores a 768px, el título debe tener un tamaño de aproximadamente 70% del tamaño actual. 
+Cambiar texto del botón en FAQ
+En Preguntas frecuentes, el botón que dice “consúltanos y te recomendamos el modelo ideal” debe pasar a decir “Consultanos”.
+Asegurá que el botón y el texto queden responsive en celular (sin desbordes ni cortes).
+Eliminar el icono de la lupa en la nav bar
+2)El fondo sigue basico; este es el cambio mas importante que debes hacer Implementa un nuevo fondo global moderno, limpio y profesional en TODAS las páginas del sitio (inicio, sobre nosotros, testimonios y catálogo).
+El fondo debe aplicarse al elemento body completo, no a secciones individuales.
+El fondo debe usar esta estructura exacta:
+background:
+ radial-gradient(circle at 15% 20%, rgba(0,102,255,0.10), transparent 40%),
+ radial-gradient(circle at 85% 80%, rgba(255,0,0,0.10), transparent 40%),
+ #ffffff;
+Objetivos:
+mantener apariencia limpia y profesional
+usar blanco como color principal
+agregar profundidad visual sutil con azul y rojo
+debe ser claramente visible pero suave
+no debe interferir con la legibilidad
+También optimiza la visibilidad en celular aumentando ligeramente la intensidad de los gradientes usando media queries.
+Este fondo debe aplicarse consistentemente en todas las páginas.
+No agregues blur elements separados ni overlays. El fondo debe estar implementado directamente en el body usando background gradients.
+3)el pie de pagina marca 3 textos; terminos, privacidad y contacto quiero que hagas dos links uno para los terminos y privacidad donde diga los terminos y condiciones de la pagina y la privacidad (lo tenes que creear). y el linck de contacto al tocarse ese boton debe dirigir a la persona a este linck; https://wa.link/cr919p  
+4)Reemplazá el favicon actual (el ícono que aparece en la pestaña del navegador, donde ahora está el logo de Replit) por la segunda imagen que te voy a enviar.
+Usá esa imagen como favicon oficial del sitio y configurala correctamente en el <head> para que se vea en todas las pestañas del navegador.
