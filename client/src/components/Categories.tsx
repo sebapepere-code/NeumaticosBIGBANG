@@ -9,17 +9,7 @@ const CATEGORIES = [
     slug: "neumaticos",
     image: "/assets/product-tire.png",
     description: "Competición y calle",
-    colSpan: "md:col-span-2",
     bg: "bg-gray-900"
-  },
-  {
-    id: 2,
-    name: "Baterías",
-    slug: "baterias",
-    image: "/assets/cat-battery.png",
-    description: "Alta durabilidad",
-    colSpan: "md:col-span-1",
-    bg: "bg-gray-100"
   },
   {
     id: 3,
@@ -27,7 +17,6 @@ const CATEGORIES = [
     slug: "lubricantes",
     image: "/assets/cat-oil.png",
     description: "Sintéticos y Semi",
-    colSpan: "md:col-span-1",
     bg: "bg-gray-100"
   },
   {
@@ -36,7 +25,6 @@ const CATEGORIES = [
     slug: "llantas",
     image: "/assets/cat-rim.png",
     description: "Aleación ligera",
-    colSpan: "md:col-span-2",
     bg: "bg-white border border-gray-200"
   }
 ];
@@ -59,7 +47,7 @@ export function Categories() {
            </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[300px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 auto-rows-[350px]">
           {CATEGORIES.map((cat, index) => {
             const isTires = cat.slug === 'neumaticos';
 
@@ -69,7 +57,7 @@ export function Categories() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className={`relative group overflow-hidden rounded-2xl p-8 flex flex-col justify-between cursor-pointer ${cat.bg} ${cat.colSpan} h-full`}
+                className={`relative group overflow-hidden rounded-2xl p-8 flex flex-col justify-between cursor-pointer ${cat.bg} h-full`}
               >
                 <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-white/10 to-transparent rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl" />
 
