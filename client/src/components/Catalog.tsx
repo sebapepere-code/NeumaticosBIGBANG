@@ -1,47 +1,25 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Filter, ChevronDown, ShoppingCart } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { Filter, ChevronDown, ShoppingCart, X } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
 
-// Mock Data Generation
-const BRANDS = ["Mitas", "Dunlop", "Pirelli", "Michelin", "Metzeler"];
-const USAGES = ["Ruta", "Ciudad", "Mixto", "Pista"];
-const SIZES = ["120/70-17", "160/60-17", "180/55-17", "190/50-17", "110/70-17", "140/70-17"];
-const DISPLACEMENTS = ["300cc", "400cc", "600cc", "1000cc"];
-
-const PRODUCTS = Array.from({ length: 32 }).map((_, i) => ({
-  id: i + 1,
-  brand: BRANDS[Math.floor(Math.random() * BRANDS.length)],
-  model: `Sport Force+ ${i + 1}EVO`,
-  size: SIZES[Math.floor(Math.random() * SIZES.length)],
-  usage: USAGES[Math.floor(Math.random() * USAGES.length)],
-  displacement: DISPLACEMENTS[Math.floor(Math.random() * DISPLACEMENTS.length)],
-  price: Math.floor(Math.random() * 200) + 150,
-  image: "/assets/product-tire.png",
-  tags: Math.random() > 0.5 ? ["Alto Rendimiento"] : ["Durabilidad"]
-}));
+import { BRANDS, USAGES, SIZES, PRODUCTS, type Producto } from "@/lib/catalogo";
 
 export function Catalog() {
   const [selectedBrand, setSelectedBrand] = useState<string>("all");
   const [selectedUsage, setSelectedUsage] = useState<string>("all");
   const [selectedSize, setSelectedSize] = useState<string>("all");
   const [showAll, setShowAll] = useState(false);
-  const { toast } = useToast();
   const { addItem } = useCartStore();
 
-  const handleAddToCart = (product: typeof PRODUCTS[0]) => {
+  const handleAddToCart = (product: Producto) => {
     addItem({
       id: product.id,
       name: `${product.brand} ${product.model}`,
       brand: product.brand,
       price: product.price,
       image: product.image,
-    });
-    toast({
-      title: "Agregado al carrito",
-      description: `${product.brand} ${product.model} se agregó correctamente.`,
     });
   };
 
@@ -56,7 +34,7 @@ export function Catalog() {
 
   // Responsive limit: 16 on desktop, 8 on mobile
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-  const initialLimit = isMobile ? 8 : 16;
+  const initialLimit = isMobile ? 10 : 16;
   
   const visibleProducts = (isFiltering || showAll) ? filteredProducts : filteredProducts.slice(0, initialLimit);
   const hasMore = !isFiltering && !showAll && filteredProducts.length > initialLimit;
@@ -68,21 +46,23 @@ export function Catalog() {
   };
 
   return (
-    <section className="taller cat" id="catalogo">
+    <section className="cat" id="catalogo">
       <div className="wrap">
         <div className="cat-h">
           <h2 className="h-sec">Elegí el neumático ideal según tu moto y estilo de conducción</h2>
           <p>Utilizá nuestro filtro avanzado para encontrar la cubierta perfecta para tu máquina.</p>
         </div>
 
-        <div className="filtros">
-          <span className="disp">Catálogo Completo</span>
-          <span className="por"><Filter /> Filtrar por:</span>
+      </div>
+
+      <div className="filtros-b">
+        <div className="wrap filtros">
+          <span className="por"><Filter /> <b>Filtrar por:</b></span>
 
           <Select onValueChange={setSelectedBrand} value={selectedBrand}>
             <SelectTrigger className="sel" aria-label="Marca"><SelectValue placeholder="Marca" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Todas las Marcas</SelectItem>
+              <SelectItem value="all"><span className="lar">Todas las Marcas</span><span className="cor">Marcas</span></SelectItem>
               {BRANDS.map(b => <SelectItem key={b} value={b}>{b}</SelectItem>)}
             </SelectContent>
           </Select>
@@ -90,7 +70,7 @@ export function Catalog() {
           <Select onValueChange={setSelectedSize} value={selectedSize}>
             <SelectTrigger className="sel" aria-label="Medida"><SelectValue placeholder="Medida" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Todas las Medidas</SelectItem>
+              <SelectItem value="all"><span className="lar">Todas las Medidas</span><span className="cor">Medidas</span></SelectItem>
               {SIZES.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
             </SelectContent>
           </Select>
@@ -98,13 +78,16 @@ export function Catalog() {
           <Select onValueChange={setSelectedUsage} value={selectedUsage}>
             <SelectTrigger className="sel" aria-label="Uso"><SelectValue placeholder="Uso" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Todo tipo de uso</SelectItem>
+              <SelectItem value="all"><span className="lar">Todo tipo de uso</span><span className="cor">Uso</span></SelectItem>
               {USAGES.map(u => <SelectItem key={u} value={u}>{u}</SelectItem>)}
             </SelectContent>
           </Select>
 
-          <button type="button" className="limpiar" onClick={limpiar}>Limpiar</button>
+          <button type="button" className="limpiar" onClick={limpiar} disabled={!isFiltering} aria-label="Limpiar filtros"><X /> <b>Limpiar</b></button>
         </div>
+      </div>
+
+      <div className="wrap">
 
         <div className="grilla">
           <AnimatePresence mode="popLayout">
@@ -118,19 +101,11 @@ export function Catalog() {
                 exit={{ opacity: 0, y: 12 }}
                 transition={{ duration: 0.35 }}
               >
-                <div className="cub-p" />
-                <div className="cub-n">
-                  <img className="s" src="/img/cubierta-sombra.webp" alt="" loading="lazy" />
-                  <img className="n" src="/img/cubierta.webp" alt={`Cubierta ${product.brand} ${product.model}`} loading="lazy" />
-                </div>
+                <div className="cub-f"><img src={product.image} alt={`Cubierta ${product.brand} ${product.model}`} loading="lazy" width={400} height={400} /></div>
                 <div className="cub-t">
                   <span className="disp med">{product.size}</span>
-                  <h3>{product.model}</h3>
-                  <p className="dat">
-                    {product.brand}<br />
-                    {product.usage}, {product.displacement}<br />
-                    {product.tags.join(", ")}
-                  </p>
+                  <h3>{product.brand} {product.model}</h3>
+                  <p className="dat">{product.usage}, {product.displacement}</p>
                   <span className="pre">${product.price}</span>
                   <button type="button" className="btn-bb tinta" onClick={() => handleAddToCart(product)}>
                     <ShoppingCart /> Comprar
@@ -143,7 +118,7 @@ export function Catalog() {
 
         {hasMore && (
           <div className="mas">
-            <button type="button" className="btn-bb blanco" onClick={() => setShowAll(true)}>
+            <button type="button" className="btn-bb tinta" onClick={() => setShowAll(true)}>
               Mostrar más <ChevronDown />
             </button>
           </div>

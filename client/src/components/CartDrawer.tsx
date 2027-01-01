@@ -2,6 +2,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { useCartStore } from "@/store/cartStore";
 import { ShoppingCart, Plus, Minus, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function CartDrawer() {
@@ -18,7 +19,7 @@ export function CartDrawer() {
 
   // Los recortes livianos reemplazan a los PNG guardados en carritos anteriores
   const foto = (src: string) =>
-    ({ "/assets/product-tire.png": "/img/cubierta.webp", "/assets/cat-battery.png": "/img/bateria.webp", "/assets/cat-oil.png": "/img/aceite.webp", "/assets/cat-rim.png": "/img/llanta.webp" })[src] ?? src;
+    ({ "/assets/product-tire.png": "/img/c/ruta.webp", "/assets/cat-battery.png": "/img/bateria.webp", "/assets/cat-oil.png": "/img/c/aceite-1.webp", "/assets/cat-rim.png": "/img/c/llanta-1.webp" })[src] ?? src;
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => !open && closeCart()}>
@@ -32,7 +33,7 @@ export function CartDrawer() {
         <div className="cajon-l">
           {items.length === 0 ? (
             <div className="vacio">
-              <img src="/img/cubierta.webp" alt="" />
+              <img src="/img/c/ruta.webp" alt="" />
               <p>Tu carrito está vacío</p>
               <button type="button" className="btn-bb tinta" onClick={closeCart}>Ver productos</button>
             </div>
@@ -63,7 +64,7 @@ export function CartDrawer() {
         {items.length > 0 && (
           <div className="cajon-f">
             <div className="t"><span>Total</span><b>${total}</b></div>
-            <div style={{ padding: "0 6px" }}><button type="button" className="btn-bb ancho">Finalizar compra</button></div>
+            <div style={{ padding: "0 6px" }}><Link href="/finalizar-compra" onClick={closeCart} className="btn-bb ancho">Finalizar compra</Link></div>
             <p>Envíos gratis a todo el país en compras mayores a $200</p>
           </div>
         )}

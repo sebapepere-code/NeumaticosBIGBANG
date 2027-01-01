@@ -1,44 +1,40 @@
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { Link } from "wouter";
+import { useRef, useState } from "react";
+import { useLocation } from "wouter";
 import { Ap } from "@/components/Ap";
 
 const CATEGORIES = [
-  { id: 1, name: "Neumáticos", slug: "neumaticos", image: "/img/noche-cubierta.webp", description: "Competición y calle", alto: 462, chico: 372, sombra: 230 },
-  { id: 3, name: "Lubricantes", slug: "lubricantes", image: "/img/noche-aceite.webp", description: "Sintéticos y Semi", alto: 424, chico: 340, sombra: 330 },
-  { id: 4, name: "Llantas", slug: "llantas", image: "/img/noche-llanta.webp", description: "Aleación ligera", alto: 418, chico: 268, sombra: 360 },
+  { id: 1, name: "Neumáticos", slug: "neumaticos", image: "/img/c/ruta.webp", description: "Competición y calle", alto: 372, chico: 318 },
+  { id: 3, name: "Lubricantes", slug: "lubricantes", image: "/img/c/aceite-1.webp", description: "Sintéticos y Semi", alto: 340, chico: 300 },
+  { id: 4, name: "Llantas", slug: "llantas", image: "/img/c/llanta-1.webp", description: "Aleación ligera", alto: 340, chico: 290 },
 ];
 
 export function Categories() {
-  const [sel, setSel] = useState(1);
-  const caja = useRef<HTMLDivElement>(null);
+  const [sel, setSel] = useState(0);
+  const [, ir] = useLocation();
+  const dedo = useRef<{ x: number; y: number } | null>(null);
+  const paso = useRef(false);
 
   const scrollToCatalog = () => {
     document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  // En celular las tres se pasan de costado: la del medio es la elegida
-  const pasar = (i: number) => {
-    const c = caja.current, e = c?.children[i] as HTMLElement | undefined;
-    if (c && e) c.scrollTo({ left: e.offsetLeft - (c.clientWidth - e.offsetWidth) / 2, behavior: "smooth" });
+  // Celular: la elegida adelante y las otras dos asomando detrás. Al pasar, rotan las tres.
+  const girar = (d: number) => setSel((v) => (v + d + 3) % 3);
+  const celular = () => window.matchMedia("(max-width:960px)").matches;
+  const baja = (e: React.PointerEvent) => { dedo.current = { x: e.clientX, y: e.clientY }; paso.current = false; };
+  const sube = (e: React.PointerEvent) => {
+    const d = dedo.current; dedo.current = null;
+    if (!d || !celular()) return;
+    const x = e.clientX - d.x;
+    if (Math.abs(x) > 34 && Math.abs(x) > Math.abs(e.clientY - d.y)) { paso.current = true; girar(x < 0 ? 1 : -1); }
   };
-  useEffect(() => {
-    const c = caja.current;
-    if (!c) return;
-    const mide = () => {
-      if (c.scrollWidth <= c.clientWidth + 4) return;
-      const m = c.scrollLeft + c.clientWidth / 2;
-      let mejor = 0, d = Infinity;
-      Array.from(c.children).forEach((e, i) => {
-        const h = e as HTMLElement, x = Math.abs(h.offsetLeft + h.offsetWidth / 2 - m);
-        if (x < d) { d = x; mejor = i; }
-      });
-      setSel(mejor);
-    };
-    mide();
-    c.addEventListener("scroll", mide, { passive: true });
-    return () => c.removeEventListener("scroll", mide);
-  }, []);
+  const tocar = (i: number, slug: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (paso.current) { paso.current = false; return; }
+    if (celular() && i !== sel) { setSel(i); return; }
+    if (slug === "neumaticos") scrollToCatalog(); else ir(`/${slug}`);
+  };
 
   return (
     <section className="ext" id="categorias">
@@ -54,38 +50,32 @@ export function Categories() {
         </div>
 
         <div style={{ position: "relative" }}>
-          <div className="ext-g" ref={caja}>
-            {CATEGORIES.map((cat, i) => {
-              const p = {
-                className: `ex${sel === i ? " on" : ""}`,
-                onMouseEnter: () => setSel(i),
-                onFocus: () => setSel(i),
-              };
-              const dentro = (
-                <>
-                  <div className="ex-p" style={{ "--alto": `${cat.alto}px`, "--am": `${cat.chico}px`, "--sw": `${cat.sombra}px` } as React.CSSProperties}>
-                    <img className="r" src={cat.image} alt="" />
-                    <img src={cat.image} alt={cat.name} />
+          <div className="ext-g" onPointerDown={baja} onPointerUp={sube} onPointerCancel={() => { dedo.current = null; }}>
+            {CATEGORIES.map((cat, i) => (
+              <a
+                key={cat.id}
+                href={cat.slug === "neumaticos" ? "#catalogo" : `/${cat.slug}`}
+                className={`ex p${(i - sel + 3) % 3}${sel === i ? " on" : ""}`}
+                draggable={false}
+                onClick={tocar(i, cat.slug)}
+                onPointerEnter={(e) => { if (e.pointerType === "mouse" && !celular()) setSel(i); }}
+              >
+                <div className="ex-p" style={{ "--alto": `${cat.alto}px`, "--am": `${cat.chico}px` } as React.CSSProperties}>
+                  <img src={cat.image} alt={cat.name} draggable={false} />
+                </div>
+                <div className="ex-t">
+                  <div>
+                    <h3>{cat.name}</h3>
+                    <p>{cat.description}</p>
                   </div>
-                  <div className="ex-t">
-                    <div>
-                      <h3>{cat.name}</h3>
-                      <p>{cat.description}</p>
-                    </div>
-                    <i><ArrowRight /></i>
-                  </div>
-                </>
-              );
-              return cat.slug === "neumaticos" ? (
-                <button type="button" key={cat.id} onClick={scrollToCatalog} {...p}>{dentro}</button>
-              ) : (
-                <Link key={cat.id} href={`/${cat.slug}`} {...p}>{dentro}</Link>
-              );
-            })}
+                  <i><ArrowRight /></i>
+                </div>
+              </a>
+            ))}
           </div>
           <div className="flechas">
-            <button type="button" aria-label="Anterior" disabled={sel === 0} onClick={() => pasar(sel - 1)}><ChevronLeft /></button>
-            <button type="button" aria-label="Siguiente" disabled={sel === 2} onClick={() => pasar(sel + 1)}><ChevronRight /></button>
+            <button type="button" aria-label="Anterior" onClick={() => girar(-1)}><ChevronLeft /></button>
+            <button type="button" aria-label="Siguiente" onClick={() => girar(1)}><ChevronRight /></button>
           </div>
         </div>
       </div>

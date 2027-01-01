@@ -2,7 +2,6 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Ap } from "@/components/Ap";
 import { ShoppingCart } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
 import { useCartStore } from "@/store/cartStore";
 import { useEffect } from "react";
 
@@ -37,7 +36,7 @@ const CATEGORY_DATA = {
       brand: "Motul",
       desc: "Protección térmica",
       price: 25 + i * 2,
-      image: "/img/aceite.webp"
+      image: `/img/c/aceite-${(i % 4) + 1}.webp`
     }))
   },
   llantas: {
@@ -50,14 +49,13 @@ const CATEGORY_DATA = {
       brand: "Enkei",
       desc: "Aleación ligera",
       price: 180 + i * 15,
-      image: "/img/llanta.webp"
+      image: `/img/c/llanta-${i + 1}.webp`
     }))
   }
 };
 
 export default function CategoryPage({ params }: { params: { slug: string } }) {
   const category = CATEGORY_DATA[params.slug as keyof typeof CATEGORY_DATA];
-  const { toast } = useToast();
   const { addItem } = useCartStore();
 
   useEffect(() => {
@@ -73,10 +71,6 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
       brand: product.brand,
       price: product.price,
       image: product.image,
-    });
-    toast({
-      title: "Agregado al carrito",
-      description: `${product.name} se agregó correctamente.`,
     });
   };
 

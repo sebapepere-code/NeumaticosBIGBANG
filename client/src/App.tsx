@@ -9,6 +9,7 @@ import CategoryPage from "@/pages/CategoryPage";
 import Testimonials from "@/pages/Testimonials";
 import TermsAndPrivacy from "@/pages/TermsAndPrivacy";
 import { MotionConfig } from "framer-motion";
+import Checkout from "@/pages/Checkout";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/sobre-nosotros" component={About} />
       <Route path="/testimonios" component={Testimonials} />
       <Route path="/terminos-y-privacidad" component={TermsAndPrivacy} />
+      <Route path="/finalizar-compra" component={Checkout} />
       {/* Route for individual categories */}
       <Route path="/baterias">
         <CategoryPage params={{ slug: 'baterias' }} />
