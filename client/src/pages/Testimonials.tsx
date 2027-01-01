@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { Ap } from "@/components/Ap";
 import { Star, MapPin } from "lucide-react";
 import { useState } from "react";
 
@@ -70,43 +71,20 @@ const TESTIMONIALS_BOTTOM = [
   }
 ];
 
-const TestimonialCard = ({ item, onInteraction, isPaused }: { item: typeof TESTIMONIALS_TOP[0], onInteraction: () => void, isPaused: boolean }) => (
-  <div 
-    onClick={onInteraction}
-    className="block w-[300px] md:w-[350px] shrink-0 mx-3 md:mx-4 h-full group cursor-pointer relative"
-  >
-    <div className="relative bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-full hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden">
-      {/* Subtle blue gradient behind card - Opacity controlled by hover (desktop) or pause state (mobile/toggle) */}
-      <div className={`absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent transition-opacity duration-500 z-0 ${isPaused ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`} />
-      
-      {/* Google Maps Icon - Top Right - ONLY clickable element that links out */}
-      <a 
-        href={item.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute top-4 right-4 z-20 p-2 bg-gray-50 hover:bg-gray-100 rounded-full text-gray-400 hover:text-primary transition-colors"
-        onClick={(e) => e.stopPropagation()} // Prevent card click event
-      >
-        <MapPin className="w-4 h-4" />
-      </a>
+const Estrellas = ({ n }: { n: number }) => (
+  <div className="e" role="img" aria-label={`${n} de 5 estrellas`}>
+    {Array.from({ length: n }).map((_, i) => <Star key={i} />)}
+  </div>
+);
 
-      <div className="relative z-10 pt-2">
-        <div className="flex gap-1 mb-3 text-yellow-400">
-          {Array.from({ length: item.stars }).map((_, i) => (
-            <Star key={i} className="w-4 h-4 fill-current" />
-          ))}
-        </div>
-        <p className="text-gray-600 text-sm font-light leading-relaxed mb-4 line-clamp-4">
-          "{item.text}"
-        </p>
-      </div>
-      <div className="relative z-10 flex items-center gap-3 mt-auto">
-        <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-500">
-          {item.name.charAt(0)}
-        </div>
-        <span className="text-sm font-bold text-gray-900 line-clamp-1">{item.name}</span>
-      </div>
-    </div>
+const TestimonialCard = ({ item, onInteraction, copia }: { item: typeof TESTIMONIALS_TOP[0]; onInteraction: () => void; copia: boolean }) => (
+  <div className="tj" onClick={onInteraction} aria-hidden={copia || undefined}>
+    <a href={item.link} target="_blank" rel="noopener noreferrer" tabIndex={copia ? -1 : undefined} aria-label={`Ver la reseña de ${item.name} en Google Maps`} onClick={(e) => e.stopPropagation()}>
+      <MapPin />
+    </a>
+    <Estrellas n={item.stars} />
+    <p>"{item.text}"</p>
+    <span className="n">{item.name}</span>
   </div>
 );
 
@@ -118,133 +96,43 @@ export default function Testimonials() {
     setIsPaused(prev => !prev);
   };
 
+  const fila = (lista: typeof TESTIMONIALS_TOP, c: string) => (
+    <div
+      className="fila"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <div className={`cinta ${c}`} style={{ animationPlayState: isPaused ? "paused" : "running" }}>
+        {[...lista, ...lista, ...lista].map((item, idx) => (
+          <TestimonialCard key={idx} item={item} copia={idx >= lista.length} onInteraction={handleInteraction} />
+        ))}
+      </div>
+    </div>
+  );
+
   return (
-    <div className="min-h-screen font-sans selection:bg-primary/20 overflow-hidden relative">
+    <div className="bb">
       <Navbar />
-      
-      <section className="pt-28 md:pt-32 pb-20 relative">
-        {/* Decorative Tires - Optimized for performance */}
-        <motion.img 
-          initial={{ x: -100, opacity: 0, rotate: -45 }}
-          animate={{ x: 0, opacity: 0.1, rotate: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          src="/assets/hero-tire.png" 
-          alt="" 
-          className="absolute left-0 top-1/4 w-48 md:w-64 h-auto -translate-x-1/2 pointer-events-none z-0 hidden md:block will-change-transform"
-        />
-        <motion.img 
-          initial={{ x: 100, opacity: 0, rotate: 45 }}
-          animate={{ x: 0, opacity: 0.1, rotate: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          src="/assets/hero-tire.png" 
-          alt="" 
-          className="absolute right-0 top-1/4 w-48 md:w-64 h-auto translate-x-1/2 scale-x-[-1] pointer-events-none z-0 hidden md:block will-change-transform"
-        />
-
-        <div className="container mx-auto px-4 text-center max-w-4xl mb-12 md:mb-20 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            {/* Trust Badge */}
-            <div className="flex justify-center items-center gap-2 mb-4 text-sm font-medium text-gray-600">
-              <div className="flex text-yellow-400">
-                <Star className="w-4 h-4 fill-current" />
-                <Star className="w-4 h-4 fill-current" />
-                <Star className="w-4 h-4 fill-current" />
-                <Star className="w-4 h-4 fill-current" />
-                <Star className="w-4 h-4 fill-current" />
-              </div>
-              <span className="text-xs md:text-sm whitespace-nowrap">4.9 promedio • Basado en clientes reales</span>
+      <section className="tes">
+        <div className="tes-f" />
+        <div className="tes-h">
+          <Ap>
+            <div className="estr">
+              <Estrellas n={5} />
+              <span>4.9 promedio • Basado en clientes reales</span>
             </div>
-
-            <h1 className="text-3xl md:text-5xl font-display font-black italic text-gray-900 leading-tight mb-6">
-              LO QUE DICEN <span className="text-primary">NUESTROS CLIENTES</span>
-            </h1>
-            <p className="text-gray-600 text-base md:text-xl font-light leading-relaxed">
-              La confianza se construye con resultados reales. Cada cliente recibe asesoramiento personalizado, 
-              atención dedicada y acceso a marcas de máxima calidad.
+            <h1>Lo que dicen nuestros clientes</h1>
+            <p>
+              La confianza se construye con resultados reales. Cada cliente recibe asesoramiento personalizado, atención
+              dedicada y acceso a marcas de máxima calidad.
             </p>
-          </motion.div>
+          </Ap>
         </div>
-
-        {/* Carousel Top - Left to Right */}
-        <div 
-          className="mb-8 md:mb-12 relative w-full overflow-hidden touch-pan-y"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onClick={() => isPaused && setIsPaused(false)}
-        >
-          <div 
-            className="flex w-max animate-scroll-left will-change-transform"
-            style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
-          >
-            {[...TESTIMONIALS_TOP, ...TESTIMONIALS_TOP, ...TESTIMONIALS_TOP].map((item, idx) => (
-              <TestimonialCard 
-                key={`top-${idx}`} 
-                item={item} 
-                onInteraction={() => handleInteraction()}
-                isPaused={isPaused}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Carousel Bottom - Right to Left */}
-        <div 
-          className="relative w-full overflow-hidden touch-pan-y"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onClick={() => isPaused && setIsPaused(false)}
-        >
-          <div 
-            className="flex w-max animate-scroll-right will-change-transform"
-            style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
-          >
-            {[...TESTIMONIALS_BOTTOM, ...TESTIMONIALS_BOTTOM, ...TESTIMONIALS_BOTTOM].map((item, idx) => (
-              <TestimonialCard 
-                key={`bottom-${idx}`} 
-                item={item} 
-                onInteraction={() => handleInteraction()}
-                isPaused={isPaused}
-              />
-            ))}
-          </div>
-        </div>
-        
-        {isPaused && (
-          <div className="text-center mt-8 text-xs text-gray-400 animate-pulse md:hidden">
-            (Toca para reanudar)
-          </div>
-        )}
+        {fila(TESTIMONIALS_TOP, "a")}
+        {fila(TESTIMONIALS_BOTTOM, "b")}
+        {isPaused && <div className="reanuda">(Toca para reanudar)</div>}
       </section>
-
-      <style>{`
-        @keyframes scroll-left {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-33.33%); }
-        }
-        @keyframes scroll-right {
-          0% { transform: translateX(-33.33%); }
-          100% { transform: translateX(0); }
-        }
-        .animate-scroll-left {
-          animation: scroll-left 60s linear infinite;
-        }
-        .animate-scroll-right {
-          animation: scroll-right 60s linear infinite;
-        }
-        /* Mobile Optimization */
-        @media (max-width: 768px) {
-          .animate-scroll-left {
-            animation: scroll-left 45s linear infinite;
-          }
-          .animate-scroll-right {
-            animation: scroll-right 45s linear infinite;
-          }
-        }
-      `}</style>
+      <Footer />
     </div>
   );
 }

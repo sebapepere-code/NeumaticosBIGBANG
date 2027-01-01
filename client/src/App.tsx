@@ -8,6 +8,7 @@ import About from "@/pages/About";
 import CategoryPage from "@/pages/CategoryPage";
 import Testimonials from "@/pages/Testimonials";
 import TermsAndPrivacy from "@/pages/TermsAndPrivacy";
+import { MotionConfig } from "framer-motion";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -37,7 +38,9 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router />
+        <MotionConfig reducedMotion="user">
+          <Router />
+        </MotionConfig>
       </TooltipProvider>
     </QueryClientProvider>
   );

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./bb.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -67,7 +68,7 @@
   --muted-foreground: 215.4 16.3% 46.9%;
 
   /* ACCENT: Blue (for keywords) */
-  --accent: 217 91% 60%;
+  --accent: 214 40% 95%;
   --accent-foreground: 222 47% 11%;
 
   --destructive: 0 84.2% 60.2%;
@@ -100,7 +101,7 @@
   --muted: 217.2 32.6% 17.5%;
   --muted-foreground: 215 20.2% 65.1%;
 
-  --accent: 217 91% 60%;
+  --accent: 214 40% 95%;
   --accent-foreground: 210 40% 98%;
 
   --destructive: 0 62.8% 30.6%;
@@ -116,27 +117,8 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased text-foreground;
-    background:
-      radial-gradient(circle at 15% 20%, rgba(0,102,255,0.10), transparent 40%),
-      radial-gradient(circle at 85% 80%, rgba(255,0,0,0.10), transparent 40%),
-      #ffffff;
-    background-attachment: fixed;
-    /* Ensure no horizontal scrollbar on body */
-    overflow-x: hidden;
-  }
-  
-  /* Increase gradient intensity on mobile for visibility */
-  @media (max-width: 768px) {
-    body {
-      background:
-        radial-gradient(circle at 15% 20%, rgba(0,102,255,0.15), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(255,0,0,0.15), transparent 45%),
-        #ffffff;
-    }
+    @apply font-sans antialiased;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold tracking-tight;
-  }
+
 }

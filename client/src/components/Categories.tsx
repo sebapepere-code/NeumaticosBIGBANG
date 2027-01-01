@@ -1,103 +1,92 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
+import { Ap } from "@/components/Ap";
 
 const CATEGORIES = [
-  {
-    id: 1,
-    name: "Neumáticos",
-    slug: "neumaticos",
-    image: "/assets/product-tire.png",
-    description: "Competición y calle",
-    bg: "bg-gray-900"
-  },
-  {
-    id: 3,
-    name: "Lubricantes",
-    slug: "lubricantes",
-    image: "/assets/cat-oil.png",
-    description: "Sintéticos y Semi",
-    bg: "bg-gray-100"
-  },
-  {
-    id: 4,
-    name: "Llantas",
-    slug: "llantas",
-    image: "/assets/cat-rim.png",
-    description: "Aleación ligera",
-    bg: "bg-white border border-gray-200"
-  }
+  { id: 1, name: "Neumáticos", slug: "neumaticos", image: "/img/noche-cubierta.webp", description: "Competición y calle", alto: 462, chico: 372, sombra: 230 },
+  { id: 3, name: "Lubricantes", slug: "lubricantes", image: "/img/noche-aceite.webp", description: "Sintéticos y Semi", alto: 424, chico: 340, sombra: 330 },
+  { id: 4, name: "Llantas", slug: "llantas", image: "/img/noche-llanta.webp", description: "Aleación ligera", alto: 418, chico: 268, sombra: 360 },
 ];
 
 export function Categories() {
+  const [sel, setSel] = useState(1);
+  const caja = useRef<HTMLDivElement>(null);
+
   const scrollToCatalog = () => {
-    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  // En celular las tres se pasan de costado: la del medio es la elegida
+  const pasar = (i: number) => {
+    const c = caja.current, e = c?.children[i] as HTMLElement | undefined;
+    if (c && e) c.scrollTo({ left: e.offsetLeft - (c.clientWidth - e.offsetWidth) / 2, behavior: "smooth" });
+  };
+  useEffect(() => {
+    const c = caja.current;
+    if (!c) return;
+    const mide = () => {
+      if (c.scrollWidth <= c.clientWidth + 4) return;
+      const m = c.scrollLeft + c.clientWidth / 2;
+      let mejor = 0, d = Infinity;
+      Array.from(c.children).forEach((e, i) => {
+        const h = e as HTMLElement, x = Math.abs(h.offsetLeft + h.offsetWidth / 2 - m);
+        if (x < d) { d = x; mejor = i; }
+      });
+      setSel(mejor);
+    };
+    mide();
+    c.addEventListener("scroll", mide, { passive: true });
+    return () => c.removeEventListener("scroll", mide);
+  }, []);
+
   return (
-    <section className="py-24 bg-white" id="categorias">
-      <div className="container mx-auto px-4">
-        <div className="mb-12 flex justify-between items-end">
-           <div className="space-y-2">
-             <h2 className="text-sm font-bold text-primary tracking-widest uppercase">Todo para tu moto</h2>
-             <h3 className="text-3xl font-display font-bold text-gray-900">Categorías Populares</h3>
-           </div>
-           <a href="#" className="hidden md:flex items-center gap-2 text-sm font-bold text-gray-900 hover:text-primary transition-colors">
-             VER TODO <ArrowUpRight className="w-4 h-4" />
-           </a>
+    <section className="ext" id="categorias">
+      <div className="wrap">
+        <div className="ext-h">
+          <Ap>
+            <h2 className="h-sec">Categorías Populares</h2>
+            <p>Todo para tu moto</p>
+          </Ap>
+          <a href="#catalogo" className="ext-v" onClick={(e) => { e.preventDefault(); scrollToCatalog(); }}>
+            VER TODO <ArrowUpRight />
+          </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 auto-rows-[350px]">
-          {CATEGORIES.map((cat, index) => {
-            const isTires = cat.slug === 'neumaticos';
-
-            const CardContent = (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={`relative group overflow-hidden rounded-2xl p-8 flex flex-col justify-between cursor-pointer ${cat.bg} h-full`}
-              >
-                <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-white/10 to-transparent rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl" />
-
-                <div className="relative z-10">
-                  <h3 className={`text-2xl font-display font-bold ${cat.bg === 'bg-gray-900' ? 'text-white' : 'text-gray-900'} mb-1`}>
-                    {cat.name}
-                  </h3>
-                  <p className={`text-sm font-medium ${cat.bg === 'bg-gray-900' ? 'text-gray-400' : 'text-gray-500'}`}>
-                    {cat.description}
-                  </p>
-                </div>
-
-                <div className="absolute right-0 bottom-0 w-48 h-48 md:w-56 md:h-56 translate-x-1/4 translate-y-1/4 transition-transform duration-500 group-hover:scale-110 group-hover:-translate-x-0 group-hover:-translate-y-0">
-                  <img 
-                    src={cat.image} 
-                    alt={cat.name} 
-                    className="w-full h-full object-contain drop-shadow-xl"
-                  />
-                </div>
-
-                <div className={`relative z-10 w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-300 ${cat.bg === 'bg-gray-900' ? 'bg-white/10 text-white group-hover:bg-white group-hover:text-black' : 'bg-black/5 text-black group-hover:bg-primary group-hover:text-white'}`}>
-                  <ArrowUpRight className="w-5 h-5" />
-                </div>
-              </motion.div>
-            );
-
-            if (isTires) {
-              return (
-                <div key={cat.id} onClick={scrollToCatalog} className="block w-full h-full">
-                  {CardContent}
-                </div>
+        <div style={{ position: "relative" }}>
+          <div className="ext-g" ref={caja}>
+            {CATEGORIES.map((cat, i) => {
+              const p = {
+                className: `ex${sel === i ? " on" : ""}`,
+                onMouseEnter: () => setSel(i),
+                onFocus: () => setSel(i),
+              };
+              const dentro = (
+                <>
+                  <div className="ex-p" style={{ "--alto": `${cat.alto}px`, "--am": `${cat.chico}px`, "--sw": `${cat.sombra}px` } as React.CSSProperties}>
+                    <img className="r" src={cat.image} alt="" />
+                    <img src={cat.image} alt={cat.name} />
+                  </div>
+                  <div className="ex-t">
+                    <div>
+                      <h3>{cat.name}</h3>
+                      <p>{cat.description}</p>
+                    </div>
+                    <i><ArrowRight /></i>
+                  </div>
+                </>
               );
-            }
-
-            return (
-              <Link key={cat.id} href={`/${cat.slug}`} className="block w-full h-full">
-                {CardContent}
-              </Link>
-            );
-          })}
+              return cat.slug === "neumaticos" ? (
+                <button type="button" key={cat.id} onClick={scrollToCatalog} {...p}>{dentro}</button>
+              ) : (
+                <Link key={cat.id} href={`/${cat.slug}`} {...p}>{dentro}</Link>
+              );
+            })}
+          </div>
+          <div className="flechas">
+            <button type="button" aria-label="Anterior" disabled={sel === 0} onClick={() => pasar(sel - 1)}><ChevronLeft /></button>
+            <button type="button" aria-label="Siguiente" disabled={sel === 2} onClick={() => pasar(sel + 1)}><ChevronRight /></button>
+          </div>
         </div>
       </div>
     </section>
